@@ -117,6 +117,25 @@ html, body {
   font-size: 13px;
 }
 
+#star-tooltip {
+  display: none;
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  background: rgba(10, 10, 18, 0.92);
+  border: 1px solid #3a3a55;
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #e6e6f0;
+  max-width: 220px;
+}
+
+#star-tooltip strong {
+  color: #ffd28a;
+}
+
 .link-button:hover {
   text-decoration: underline;
 }

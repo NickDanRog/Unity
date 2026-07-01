@@ -73,6 +73,7 @@ export interface StarSystem extends StellarComponent {
   multiplicity: "single" | "binary" | "multiple";
   companions: StellarComponent[];
   planetary_system: PlanetarySystem;
+  distance_from_sol_ly?: number;
 }
 
 export interface SectorData {

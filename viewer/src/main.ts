@@ -17,12 +17,14 @@ app.innerHTML = `
     </div>
     <div id="info-panel"></div>
   </div>
+  <div id="star-tooltip"></div>
 `;
 
 const canvasContainer = document.querySelector<HTMLDivElement>("#canvas-container")!;
 const sectorTitleEl = document.querySelector<HTMLSpanElement>("#sector-title")!;
 const backButton = document.querySelector<HTMLButtonElement>("#back-button")!;
 const infoPanel = document.querySelector<HTMLDivElement>("#info-panel")!;
+const tooltip = document.querySelector<HTMLDivElement>("#star-tooltip")!;
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x05050a);
@@ -43,7 +45,7 @@ window.addEventListener("resize", () => {
 });
 
 let currentGroup: THREE.Group | null = null;
-let pickableMeshes: THREE.Mesh[] = [];
+let pickableMeshes: THREE.Object3D[] = [];
 let currentView: "sector" | "system" = "sector";
 let sectorData: SectorData;
 
@@ -54,7 +56,7 @@ renderer.domElement.addEventListener("click", (event) => {
   pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
   pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
   raycaster.setFromCamera(pointer, camera);
-  const hits = raycaster.intersectObjects(pickableMeshes);
+  const hits = raycaster.intersectObjects(pickableMeshes, true);
   if (hits.length === 0) return;
   const obj = hits[0].object;
 
@@ -69,6 +71,25 @@ renderer.domElement.addEventListener("click", (event) => {
   }
 });
 
+renderer.domElement.addEventListener("pointermove", (event) => {
+  if (currentView !== "sector") {
+    hideTooltip();
+    return;
+  }
+  pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
+  pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const hits = raycaster.intersectObjects(pickableMeshes, true);
+  const hit = hits.find((h) => h.object.userData.star);
+  if (hit) {
+    showTooltip(hit.object.userData.star as StarSystem, event.clientX, event.clientY);
+  } else {
+    hideTooltip();
+  }
+});
+
+renderer.domElement.addEventListener("pointerleave", hideTooltip);
+
 backButton.addEventListener("click", () => showSectorView());
 
 function clearScene() {
@@ -76,6 +97,26 @@ function clearScene() {
     scene.remove(currentGroup);
   }
   pickableMeshes = [];
+  hideTooltip();
+}
+
+function showTooltip(star: StarSystem, clientX: number, clientY: number) {
+  const dist = star.distance_from_sol_ly != null ? `${star.distance_from_sol_ly.toFixed(1)} ly from Sol` : null;
+  tooltip.innerHTML = `
+    <strong>${star.name ?? star.id}</strong><br/>
+    ${star.stage.replace("_", " ")} &middot; ${star.spectral_type}<br/>
+    ${star.mass_solar.toFixed(2)} M&#9737; &middot; ${star.radius_solar.toFixed(2)} R&#9737;<br/>
+    ${star.planetary_system.bodies.length} planet(s)${dist ? `<br/>${dist}` : ""}
+  `;
+  tooltip.style.left = `${clientX + 16}px`;
+  tooltip.style.top = `${clientY + 16}px`;
+  tooltip.style.display = "block";
+  renderer.domElement.style.cursor = "pointer";
+}
+
+function hideTooltip() {
+  tooltip.style.display = "none";
+  renderer.domElement.style.cursor = "default";
 }
 
 function showSectorView() {

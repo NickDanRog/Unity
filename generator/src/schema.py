@@ -12,7 +12,7 @@ SCHEMA_VERSION = "0.1.0"
 GENERATOR_VERSION = "0.1.0"
 
 REQUIRED_STAR_FIELDS = (
-    "id", "source", "position_ly", "stage", "spectral_type",
+    "id", "name", "source", "position_ly", "stage", "spectral_type",
     "mass_solar", "luminosity_solar", "multiplicity", "companions",
     "planetary_system",
 )

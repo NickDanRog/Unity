@@ -1,11 +1,12 @@
 import * as THREE from "three";
 import type { StarSystem, Planet } from "./types";
-import { colorForStar, colorForPlanetType } from "./colors";
-import { planetVisualRadiusAu } from "./sizes";
+import { colorForPlanetType } from "./colors";
+import { planetVisualRadiusAu, starVisualRadiusAu } from "./sizes";
+import { createStarObject } from "./starMesh";
 
 export interface SystemViewHandle {
   group: THREE.Group;
-  pickableMeshes: THREE.Mesh[];
+  pickableMeshes: THREE.Object3D[];
 }
 
 function orbitPoints(a: number, e: number, incDeg: number, segments = 128): THREE.Vector3[] {
@@ -31,19 +32,17 @@ function positionAtPeriapsis(a: number, e: number, incDeg: number): THREE.Vector
 
 export function buildSystemView(star: StarSystem): SystemViewHandle {
   const group = new THREE.Group();
-  const pickableMeshes: THREE.Mesh[] = [];
+  const pickableMeshes: THREE.Object3D[] = [];
 
   const system = star.planetary_system;
   const maxA = Math.max(1, ...system.bodies.map((b) => b.a_au), system.habitable_zone_au.outer);
 
   // Central star
   const starGeom = new THREE.SphereGeometry(1, 24, 16);
-  const starRadiusAu = Math.max(0.03 * (maxA / 5), 0.02) * (1 + Math.log10(Math.max(star.radius_solar, 0.01) + 1));
-  const starMesh = new THREE.Mesh(starGeom, new THREE.MeshBasicMaterial({ color: colorForStar(star) }));
-  starMesh.scale.setScalar(starRadiusAu);
-  starMesh.userData.star = star;
-  group.add(starMesh);
-  pickableMeshes.push(starMesh);
+  const starRadiusAu = starVisualRadiusAu(star.radius_solar ?? 1, maxA);
+  const starObject = createStarObject(star, starRadiusAu, starGeom);
+  group.add(starObject);
+  pickableMeshes.push(starObject);
 
   // Habitable zone band (a thin ring on the reference plane)
   const hz = system.habitable_zone_au;

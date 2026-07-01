@@ -4,7 +4,7 @@
   "sector_id": "sector_042",
   "name": "Sector 042",
   "seed": 42,
-  "generated_at": "2026-07-01T18:29:23.281538+00:00",
+  "generated_at": "2026-07-01T20:59:20.554488+00:00",
   "region": {
     "shape": "cube",
     "size_ly": 20.0,
@@ -17,7 +17,7 @@
   "stars": [
     {
       "id": "s-hyg-0000",
-      "name": null,
+      "name": "HIP 8865",
       "source": "hyg",
       "hyg_catalog_id": 8846,
       "position_ly": {
@@ -54,7 +54,7 @@
     },
     {
       "id": "s-hyg-0001",
-      "name": null,
+      "name": "HIP 13460",
       "source": "hyg",
       "hyg_catalog_id": 13426,
       "position_ly": {
@@ -129,7 +129,7 @@
     },
     {
       "id": "s-0002",
-      "name": null,
+      "name": "4 Cassiopeiae",
       "source": "procedural",
       "hyg_catalog_id": null,
       "position_ly": {
@@ -165,7 +165,7 @@
     },
     {
       "id": "s-0003",
-      "name": null,
+      "name": "7 Cassiopeiae",
       "source": "procedural",
       "hyg_catalog_id": null,
       "position_ly": {
@@ -207,7 +207,7 @@
     },
     {
       "id": "s-0004",
-      "name": null,
+      "name": "9 Cassiopeiae",
       "source": "procedural",
       "hyg_catalog_id": null,
       "position_ly": {
@@ -277,7 +277,7 @@
     },
     {
       "id": "s-0005",
-      "name": null,
+      "name": "10 Cassiopeiae",
       "source": "procedural",
       "hyg_catalog_id": null,
       "position_ly": {
@@ -372,7 +372,7 @@
     },
     {
       "id": "s-0006",
-      "name": null,
+      "name": "13 Cassiopeiae",
       "source": "procedural",
       "hyg_catalog_id": null,
       "position_ly": {
@@ -428,7 +428,7 @@
     },
     {
       "id": "s-0007",
-      "name": null,
+      "name": "15 Cassiopeiae",
       "source": "procedural",
       "hyg_catalog_id": null,
       "position_ly": {
@@ -485,7 +485,7 @@
     },
     {
       "id": "s-0008",
-      "name": null,
+      "name": "18 Cassiopeiae",
       "source": "procedural",
       "hyg_catalog_id": null,
       "position_ly": {
@@ -555,7 +555,7 @@
     },
     {
       "id": "s-0009",
-      "name": null,
+      "name": "20 Cassiopeiae",
       "source": "procedural",
       "hyg_catalog_id": null,
       "position_ly": {
@@ -633,7 +633,7 @@
     },
     {
       "id": "s-0010",
-      "name": null,
+      "name": "23 Cassiopeiae",
       "source": "procedural",
       "hyg_catalog_id": null,
       "position_ly": {
@@ -669,7 +669,7 @@
     },
     {
       "id": "s-0011",
-      "name": null,
+      "name": "26 Cassiopeiae",
       "source": "procedural",
       "hyg_catalog_id": null,
       "position_ly": {
@@ -710,7 +710,7 @@
     },
     {
       "id": "s-0012",
-      "name": null,
+      "name": "29 Cassiopeiae",
       "source": "procedural",
       "hyg_catalog_id": null,
       "position_ly": {
@@ -821,7 +821,7 @@
     },
     {
       "id": "s-0013",
-      "name": null,
+      "name": "31 Cassiopeiae",
       "source": "procedural",
       "hyg_catalog_id": null,
       "position_ly": {
@@ -883,7 +883,7 @@
     },
     {
       "id": "s-0014",
-      "name": null,
+      "name": "33 Cassiopeiae",
       "source": "procedural",
       "hyg_catalog_id": null,
       "position_ly": {
@@ -942,7 +942,7 @@
     },
     {
       "id": "s-0015",
-      "name": null,
+      "name": "36 Cassiopeiae",
       "source": "procedural",
       "hyg_catalog_id": null,
       "position_ly": {
@@ -1050,7 +1050,7 @@
     },
     {
       "id": "s-0016",
-      "name": null,
+      "name": "37 Cassiopeiae",
       "source": "procedural",
       "hyg_catalog_id": null,
       "position_ly": {
@@ -1103,7 +1103,7 @@
     },
     {
       "id": "s-0017",
-      "name": null,
+      "name": "40 Cassiopeiae",
       "source": "procedural",
       "hyg_catalog_id": null,
       "position_ly": {
@@ -1139,7 +1139,7 @@
     },
     {
       "id": "s-0018",
-      "name": null,
+      "name": "43 Cassiopeiae",
       "source": "procedural",
       "hyg_catalog_id": null,
       "position_ly": {
@@ -1189,7 +1189,7 @@
     },
     {
       "id": "s-0019",
-      "name": null,
+      "name": "1 Persei",
       "source": "procedural",
       "hyg_catalog_id": null,
       "position_ly": {
@@ -1237,7 +1237,7 @@
     },
     {
       "id": "s-0020",
-      "name": null,
+      "name": "45 Cassiopeiae",
       "source": "procedural",
       "hyg_catalog_id": null,
       "position_ly": {

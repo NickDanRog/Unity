@@ -54,6 +54,7 @@ Unity/
       constants.py             # physical constants, IMF/evolution/density parameters
       catalog.py              # HYG catalog loading/filtering (real stars in-volume)
       stellar.py              # procedural star property generation (IMF, spectral class, etc.)
+      constellations.py        # IAU constellation genitive table + star naming/designation helpers
       sector.py               # region geometry, coordinate transforms, hybrid star placement
       planetary.py            # planetary system generation + rebound N-body relaxation
       schema.py                # canonical data model (dataclasses) for JSON output
@@ -87,7 +88,7 @@ Unity/
   "stars": [
     {
       "id": "s-0001",
-      "name": null,
+      "name": "34 Cygni",
       "source": "hyg | procedural",
       "hyg_catalog_id": null,
       "position_ly": { "x": 0, "y": 0, "z": 0 },
@@ -133,6 +134,62 @@ actually produce as of v0.1.0 (see `data/sectors/sector_042.json` for a real
 example). It can still evolve — update this block if the generator's output
 shape changes.
 
+## Naming scheme (`generator/src/constellations.py`, `sector.py`)
+
+Every star system gets a real-astronomy-style `name` — no bare internal ids
+(`s-hyg-0000`, `s-0002`) are ever surfaced as a display name. Two priority
+chains, both implemented in `constellations.py` + `sector.py`:
+
+**Real HYG catalog stars** (`_resolve_real_star_name` in `sector.py`):
+1. IAU `proper` name if present (e.g. "Sirius") — rare, ~0.45% of the catalog.
+2. Cleaned Bayer/Flamsteed designation (`constellations.clean_bf_designation`)
+   if present (~2.8% of the catalog) — HYG's raw `bf` field is irregular
+   (`"70    Oph"`, `"79Zet UMa"`, `"Phi2Lup"`, and multi-star forms like
+   `"65Xi 1Cet"`) and parsed against the known set of 88 IAU abbreviations
+   (some are mixed-case, e.g. `UMa`, `CVn`, `PsA` — a case-pattern regex
+   isn't enough). Normalized to "\<number\> \<genitive constellation\>" style
+   (e.g. "70 Ophiuchi"); if a star has both a Flamsteed number and a Bayer
+   letter, the number wins for consistency with the procedural scheme below.
+   Verified: 3,040/3,040 real `bf` values parse without error.
+3. `"HIP {number}"` (Hipparcos catalog) — covers ~98% of the catalog.
+4. `"HD {number}"` (Henry Draper catalog) — covers the remaining gap.
+5. `"HYG {internal catalog id}"` — the ~1.47% (1,604/109,400) of real stars
+   with none of the above. Deliberately kept distinct from the procedural
+   scheme below, to signal "this is a real but obscure star" rather than an
+   invented one.
+
+**Procedurally generated stars** (`generate_procedural_systems` in
+`sector.py`): since these have no real catalog basis, a name is invented:
+1. The star's absolute Sol-centric position is computed (`region.center_pc`
+   + the star's offset), and `constellations.constellation_for_position`
+   (wrapping `astropy.coordinates.get_constellation`) determines which of
+   the 88 IAU constellations it would appear in as seen from Earth — a small
+   sector subtends a tiny patch of sky, so most/all procedural stars in one
+   sector typically land in the same one or two neighboring constellations
+   (verified: a 40 ly stress-test sector at 30 ly from Sol put 164 stars
+   across a handful of neighboring constellations with zero name collisions).
+2. `constellations.DesignationRegistry` hands out a Flamsteed-style number
+   within that constellation, stepping by a random small gap (not a strict
+   +1) so a constellation with many stars in one sector doesn't read as an
+   obviously mechanical "1, 2, 3, 4..." run. The registry is seeded from real
+   catalog stars' genuine parsed Flamsteed numbers first, so an invented
+   number never collides with a real one in the same sector/constellation.
+3. Uses its own independent RNG stream (`np.random.default_rng([seed, 1])`,
+   separate from the main star-population-sampling stream) — naming is
+   purely additive/cosmetic and must never perturb star positions,
+   properties, or planetary systems for a given seed.
+
+**Explicit non-goals / scope cuts**: binary companion stars remain unnamed
+(no name/id field for them at all yet); planet ids (`p0`, `p1`...) and moon
+ids (`m0`...) are untouched, simple sequential ids not derived from the
+star's name; no fabricated secondary catalog numbers (fake HD/HIP) are
+invented for procedural stars; Flamsteed numbers are assigned in generation
+order, not true right-ascension order (a minor authenticity simplification —
+real Flamsteed numbering is RA-ordered within a constellation). The
+`IAU_CONSTELLATION_GENITIVE` table is standard IAU reference data, not
+derived from HYG — no additional CC BY-SA attribution implications beyond
+what's already in `data/catalogs/README.md`.
+
 ## Status / next steps
 
 - [x] Requirements gathering (data source, canon fidelity, tech stack, deployment,
@@ -158,6 +215,21 @@ shape changes.
 - [x] End-to-end verified in a real browser (Vite dev server + playwright-cli):
       sector view renders, click navigates to system view, back button
       returns to sector view, no console errors
+- [x] Viewer round 2 (user-requested): exact per-class star colors
+      (`viewer/src/colors.ts`), neutron star/black hole rendered as a
+      white-outlined sphere over a colored interior (`viewer/src/starMesh.ts`,
+      using a `BackSide` outline sphere so it doesn't just occlude the
+      interior), star size now scales more distinctly with real
+      `radius_solar` in both views (`viewer/src/sizes.ts`), and sector-view
+      hover-over tooltips showing star summary info (`viewer/src/main.ts`)
+- [x] Star naming/nomenclature overhaul (user-requested): every star gets a
+      real-astronomy-style name instead of a bare internal id — see the
+      "Naming scheme" section above for the full priority chains
+      (`generator/src/constellations.py`, `sector.py`). Verified against the
+      full 109,400-row catalog (0 crashes) and a 164-star stress-test sector
+      (0 name collisions). `sector_042.json` regenerated — confirmed
+      byte-identical star positions/properties/planets versus the prior
+      version (only `name` fields and `generated_at` changed).
 
 ## Known limitations / follow-ups (not yet requested by user, just noted)
 
@@ -198,6 +270,11 @@ from the decisions above but involved additional implementation-level
 judgment calls — worth knowing if results look off or need tuning. All are in
 `generator/src/`.
 
+- **Naming** (`constellations.py`, `sector.py`): see the dedicated "Naming
+  scheme" section above — Flamsteed-number + genitive-constellation style for
+  procedural stars, real catalog priority chain (proper/Bayer-Flamsteed/
+  HIP/HD/HYG-id) for real stars, numbers assigned in generation order (not
+  true right-ascension order), no fabricated secondary catalog numbers.
 - **IMF & main-sequence relations** (`stellar.py`): Kroupa (2001) piecewise
   IMF (0.08–50 Msun) via inverse-transform sampling. Mass→luminosity and
   mass→radius use standard piecewise power-law textbook approximations
