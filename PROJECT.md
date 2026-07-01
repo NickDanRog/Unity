@@ -57,6 +57,7 @@ Unity/
       constellations.py        # IAU constellation genitive table + star naming/designation helpers
       sector.py               # region geometry, coordinate transforms, hybrid star placement
       planetary.py            # planetary system generation + rebound N-body relaxation
+      trek_classes.py          # Star Trek-style planetary/moon classification (A-Q, I/J)
       schema.py                # canonical data model (dataclasses) for JSON output
       generate.py              # CLI entry point
   viewer/                     # Vite + TypeScript + Three.js static frontend
@@ -331,9 +332,10 @@ level, was byte-identical.
 
 ## Known limitations / follow-ups (not yet requested by user, just noted)
 
-- Planet click targets are visually tiny at default system-view zoom — hard
-  to click precisely without zooming in first. Could enlarge the raycast
-  hit-area independent of visual size.
+- Planet (and now moon) click targets are visually tiny at default
+  system-view zoom — hard to click precisely without zooming in first, and
+  moons are smaller/closer-packed than planets so this is more pronounced
+  for them. Could enlarge the raycast hit-area independent of visual size.
 - Mouse-wheel zoom (OrbitControls) didn't visibly respond in one automated
   test click sequence — worth double-checking interactively; drag-to-orbit
   was not separately tested.
