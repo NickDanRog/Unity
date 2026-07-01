@@ -4,7 +4,7 @@
   "sector_id": "sector_042",
   "name": "Sector 042",
   "seed": 42,
-  "generated_at": "2026-07-01T20:59:20.554488+00:00",
+  "generated_at": "2026-07-01T23:18:27.814976+00:00",
   "region": {
     "shape": "cube",
     "size_ly": 20.0,
@@ -95,16 +95,37 @@
                 "mass_earth": 0.012890180449238092,
                 "radius_earth": 0.3088658758662947,
                 "orbit_radius_au": 0.006966814836369929,
-                "period_days": 16.205471934421823
+                "period_days": 16.205471934421823,
+                "planetary_class": {
+                  "code": "P",
+                  "title": "Aquarian",
+                  "description": "Terrestrial worlds similar to Class O planets with an abundance of surface water, however almost all of it is locked in frozen ice. Liquid water may be present under the ice but at extreme depths.",
+                  "lifeforms": "simple plant and animal life",
+                  "placement_note": null
+                }
               },
               {
                 "id": "m1",
                 "mass_earth": 0.001302745051161824,
                 "radius_earth": 0.16634587914941382,
                 "orbit_radius_au": 0.0031669988539330457,
-                "period_days": 4.966862533450581
+                "period_days": 4.966862533450581,
+                "planetary_class": {
+                  "code": "P",
+                  "title": "Aquarian",
+                  "description": "Terrestrial worlds similar to Class O planets with an abundance of surface water, however almost all of it is locked in frozen ice. Liquid water may be present under the ice but at extreme depths.",
+                  "lifeforms": "simple plant and animal life",
+                  "placement_note": null
+                }
               }
-            ]
+            ],
+            "planetary_class": {
+              "code": "I",
+              "title": "Gas Supergiant",
+              "description": "These are Gas Super-giants, over 140,000 km in diameter. They are most often composed almost entirely of hydrogen and helium, but may contain water vapor as well. They may contain a solid metallic mass core and radiate heat. They can have hundreds of moons and often also feature water ice rings.",
+              "lifeforms": "Extremophiles only",
+              "placement_note": null
+            }
           },
           {
             "type": "dwarf_planet",
@@ -115,7 +136,14 @@
             "radius_earth": 0.2321243769985973,
             "period_days": 19047.328255565997,
             "id": "p1",
-            "moons": []
+            "moons": [],
+            "planetary_class": {
+              "code": "D",
+              "title": "Dwarf Planet (Spherical) or Planetoid (Non-spherical)",
+              "description": "Smaller planetoids and dwarf planets that are geologically inactive. Class D planetary bodies are most often found as moons and/or asteroids.",
+              "lifeforms": "Extremophiles only",
+              "placement_note": null
+            }
           }
         ],
         "belts": [
@@ -199,7 +227,14 @@
             "radius_earth": 1.7381940457239757,
             "period_days": 5.7924684907485435,
             "id": "p0",
-            "moons": []
+            "moons": [],
+            "planetary_class": {
+              "code": "J",
+              "title": "Gas Giant",
+              "description": "These are Gas Giants less than 140,000 km in diameter. They are mainly comprised of gases and could have a solid rocky or metallic core. They can have many moons as well as water ice rings.",
+              "lifeforms": "Extremophiles only",
+              "placement_note": "Hot Giant"
+            }
           }
         ],
         "belts": []
@@ -241,7 +276,14 @@
             "radius_earth": 0.9373203379522168,
             "period_days": 0.21655258386433346,
             "id": "p0",
-            "moons": []
+            "moons": [],
+            "planetary_class": {
+              "code": "N",
+              "title": "Reducing",
+              "description": "Barren and rocky terrestrial worlds with extremely high surface temperatures caused by an intense greenhouse effect. Their atmospheres are extremely dense, consisting mainly of carbon dioxide and corrosive sulfides, with water vapor occasionally present. Lifeforms found here are limited to the upper layers of atmosphere.",
+              "lifeforms": "single-celled organisms",
+              "placement_note": null
+            }
           },
           {
             "type": "sub_neptune",
@@ -252,7 +294,14 @@
             "radius_earth": 3.474288298298609,
             "period_days": 3.8416599539675502,
             "id": "p1",
-            "moons": []
+            "moons": [],
+            "planetary_class": {
+              "code": "J",
+              "title": "Gas Giant",
+              "description": "These are Gas Giants less than 140,000 km in diameter. They are mainly comprised of gases and could have a solid rocky or metallic core. They can have many moons as well as water ice rings.",
+              "lifeforms": "Extremophiles only",
+              "placement_note": "Hot Giant"
+            }
           },
           {
             "type": "sub_neptune",
@@ -263,7 +312,14 @@
             "radius_earth": 2.7228268496181007,
             "period_days": 22.54380882873712,
             "id": "p2",
-            "moons": []
+            "moons": [],
+            "planetary_class": {
+              "code": "J",
+              "title": "Gas Giant",
+              "description": "These are Gas Giants less than 140,000 km in diameter. They are mainly comprised of gases and could have a solid rocky or metallic core. They can have many moons as well as water ice rings.",
+              "lifeforms": "Extremophiles only",
+              "placement_note": null
+            }
           }
         ],
         "belts": [
@@ -325,7 +381,14 @@
             "radius_earth": 1.0918132724257463,
             "period_days": 42.67262480310568,
             "id": "p0",
-            "moons": []
+            "moons": [],
+            "planetary_class": {
+              "code": "N",
+              "title": "Reducing",
+              "description": "Barren and rocky terrestrial worlds with extremely high surface temperatures caused by an intense greenhouse effect. Their atmospheres are extremely dense, consisting mainly of carbon dioxide and corrosive sulfides, with water vapor occasionally present. Lifeforms found here are limited to the upper layers of atmosphere.",
+              "lifeforms": "single-celled organisms",
+              "placement_note": null
+            }
           },
           {
             "type": "sub_neptune",
@@ -336,7 +399,14 @@
             "radius_earth": 3.779339468360644,
             "period_days": 98.3376338465843,
             "id": "p1",
-            "moons": []
+            "moons": [],
+            "planetary_class": {
+              "code": "J",
+              "title": "Gas Giant",
+              "description": "These are Gas Giants less than 140,000 km in diameter. They are mainly comprised of gases and could have a solid rocky or metallic core. They can have many moons as well as water ice rings.",
+              "lifeforms": "Extremophiles only",
+              "placement_note": null
+            }
           },
           {
             "type": "sub_neptune",
@@ -347,7 +417,14 @@
             "radius_earth": 3.602399902545461,
             "period_days": 201.99550970451722,
             "id": "p2",
-            "moons": []
+            "moons": [],
+            "planetary_class": {
+              "code": "J",
+              "title": "Gas Giant",
+              "description": "These are Gas Giants less than 140,000 km in diameter. They are mainly comprised of gases and could have a solid rocky or metallic core. They can have many moons as well as water ice rings.",
+              "lifeforms": "Extremophiles only",
+              "placement_note": null
+            }
           },
           {
             "type": "ice_giant",
@@ -358,7 +435,14 @@
             "radius_earth": 4.0530403764054075,
             "period_days": 7877.425942530928,
             "id": "p3",
-            "moons": []
+            "moons": [],
+            "planetary_class": {
+              "code": "J",
+              "title": "Gas Giant",
+              "description": "These are Gas Giants less than 140,000 km in diameter. They are mainly comprised of gases and could have a solid rocky or metallic core. They can have many moons as well as water ice rings.",
+              "lifeforms": "Extremophiles only",
+              "placement_note": "Ice Giant"
+            }
           }
         ],
         "belts": [
@@ -420,7 +504,14 @@
             "radius_earth": 3.6504811269410737,
             "period_days": 7.325024215677938,
             "id": "p0",
-            "moons": []
+            "moons": [],
+            "planetary_class": {
+              "code": "J",
+              "title": "Gas Giant",
+              "description": "These are Gas Giants less than 140,000 km in diameter. They are mainly comprised of gases and could have a solid rocky or metallic core. They can have many moons as well as water ice rings.",
+              "lifeforms": "Extremophiles only",
+              "placement_note": "Hot Giant"
+            }
           }
         ],
         "belts": []
@@ -468,16 +559,37 @@
                 "mass_earth": 0.014995255452666188,
                 "radius_earth": 0.3217418424915657,
                 "orbit_radius_au": 0.00041140762176174406,
-                "period_days": 0.07559643595923961
+                "period_days": 0.07559643595923961,
+                "planetary_class": {
+                  "code": "C",
+                  "title": "Geoinactive",
+                  "description": "Young, geologically inactive planets. Often covered in ice and/or frozen gasses.",
+                  "lifeforms": "Extremophiles only",
+                  "placement_note": null
+                }
               },
               {
                 "id": "m1",
                 "mass_earth": 0.04276884453287155,
                 "radius_earth": 0.42697694905269223,
                 "orbit_radius_au": 0.0008234168470441506,
-                "period_days": 0.21405355435401535
+                "period_days": 0.21405355435401535,
+                "planetary_class": {
+                  "code": "C",
+                  "title": "Geoinactive",
+                  "description": "Young, geologically inactive planets. Often covered in ice and/or frozen gasses.",
+                  "lifeforms": "Extremophiles only",
+                  "placement_note": null
+                }
               }
-            ]
+            ],
+            "planetary_class": {
+              "code": "I",
+              "title": "Gas Supergiant",
+              "description": "These are Gas Super-giants, over 140,000 km in diameter. They are most often composed almost entirely of hydrogen and helium, but may contain water vapor as well. They may contain a solid metallic mass core and radiate heat. They can have hundreds of moons and often also feature water ice rings.",
+              "lifeforms": "Extremophiles only",
+              "placement_note": null
+            }
           }
         ],
         "belts": []
@@ -519,7 +631,14 @@
             "radius_earth": 1.2621802136323004,
             "period_days": 9.515064399154086,
             "id": "p0",
-            "moons": []
+            "moons": [],
+            "planetary_class": {
+              "code": "G",
+              "title": "Geocrystalline",
+              "description": "Larger terrestrial worlds whose surfaces that are still solidifying and are dominated by mineral and/or metallic crystalline structures. Their atmospheres contain carbon dioxide and other toxic gases.",
+              "lifeforms": "single-celled organisms",
+              "placement_note": null
+            }
           },
           {
             "type": "terrestrial",
@@ -530,7 +649,14 @@
             "radius_earth": 0.9802349347781467,
             "period_days": 26.83736601848388,
             "id": "p1",
-            "moons": []
+            "moons": [],
+            "planetary_class": {
+              "code": "M",
+              "title": "Terrestrial",
+              "description": "Geologically active worlds with rocky surfaces and abundant surface water. Their atmospheres most often contain oxygen and nitrogen with other trace gases. Most humanoid lifeforms developed on class M worlds. Class M worlds are considered the most easy to terraform.",
+              "lifeforms": "any",
+              "placement_note": null
+            }
           },
           {
             "type": "terrestrial",
@@ -541,7 +667,14 @@
             "radius_earth": 0.8268816520942595,
             "period_days": 61.341287966745405,
             "id": "p2",
-            "moons": []
+            "moons": [],
+            "planetary_class": {
+              "code": "H",
+              "title": "Barren",
+              "description": "These are desert worlds with barren surfaces that are either hot and arid if in closer orbit of the parent star, or covered with icy tundra if in a more distant orbit. These planets have very thin atmospheres, usually of argon, nitrogen, or oxygen.",
+              "lifeforms": "Extremophiles only",
+              "placement_note": null
+            }
           }
         ],
         "belts": [
@@ -603,7 +736,14 @@
             "radius_earth": 1.0761771354274559,
             "period_days": 19.33747949832678,
             "id": "p0",
-            "moons": []
+            "moons": [],
+            "planetary_class": {
+              "code": "N",
+              "title": "Reducing",
+              "description": "Barren and rocky terrestrial worlds with extremely high surface temperatures caused by an intense greenhouse effect. Their atmospheres are extremely dense, consisting mainly of carbon dioxide and corrosive sulfides, with water vapor occasionally present. Lifeforms found here are limited to the upper layers of atmosphere.",
+              "lifeforms": "single-celled organisms",
+              "placement_note": null
+            }
           },
           {
             "type": "terrestrial",
@@ -614,7 +754,14 @@
             "radius_earth": 0.5656758984170235,
             "period_days": 50.06409055476316,
             "id": "p1",
-            "moons": []
+            "moons": [],
+            "planetary_class": {
+              "code": "M",
+              "title": "Terrestrial",
+              "description": "Geologically active worlds with rocky surfaces and abundant surface water. Their atmospheres most often contain oxygen and nitrogen with other trace gases. Most humanoid lifeforms developed on class M worlds. Class M worlds are considered the most easy to terraform.",
+              "lifeforms": "any",
+              "placement_note": null
+            }
           },
           {
             "type": "sub_neptune",
@@ -625,7 +772,14 @@
             "radius_earth": 2.785591900305095,
             "period_days": 117.85308566253252,
             "id": "p2",
-            "moons": []
+            "moons": [],
+            "planetary_class": {
+              "code": "J",
+              "title": "Gas Giant",
+              "description": "These are Gas Giants less than 140,000 km in diameter. They are mainly comprised of gases and could have a solid rocky or metallic core. They can have many moons as well as water ice rings.",
+              "lifeforms": "Extremophiles only",
+              "placement_note": null
+            }
           }
         ],
         "belts": []
@@ -758,7 +912,14 @@
             "radius_earth": 3.228582989266831,
             "period_days": 1.0847151397367076,
             "id": "p0",
-            "moons": []
+            "moons": [],
+            "planetary_class": {
+              "code": "J",
+              "title": "Gas Giant",
+              "description": "These are Gas Giants less than 140,000 km in diameter. They are mainly comprised of gases and could have a solid rocky or metallic core. They can have many moons as well as water ice rings.",
+              "lifeforms": "Extremophiles only",
+              "placement_note": "Hot Giant"
+            }
           },
           {
             "type": "terrestrial",
@@ -769,7 +930,14 @@
             "radius_earth": 0.8988004334658235,
             "period_days": 1.9178360475026086,
             "id": "p1",
-            "moons": []
+            "moons": [],
+            "planetary_class": {
+              "code": "N",
+              "title": "Reducing",
+              "description": "Barren and rocky terrestrial worlds with extremely high surface temperatures caused by an intense greenhouse effect. Their atmospheres are extremely dense, consisting mainly of carbon dioxide and corrosive sulfides, with water vapor occasionally present. Lifeforms found here are limited to the upper layers of atmosphere.",
+              "lifeforms": "single-celled organisms",
+              "placement_note": null
+            }
           },
           {
             "type": "sub_neptune",
@@ -780,7 +948,14 @@
             "radius_earth": 3.18261497021172,
             "period_days": 90.87168658161836,
             "id": "p2",
-            "moons": []
+            "moons": [],
+            "planetary_class": {
+              "code": "J",
+              "title": "Gas Giant",
+              "description": "These are Gas Giants less than 140,000 km in diameter. They are mainly comprised of gases and could have a solid rocky or metallic core. They can have many moons as well as water ice rings.",
+              "lifeforms": "Extremophiles only",
+              "placement_note": null
+            }
           },
           {
             "type": "ice_giant",
@@ -797,23 +972,51 @@
                 "mass_earth": 0.00039389390145556073,
                 "radius_earth": 0.12043491191650542,
                 "orbit_radius_au": 0.0029057537967174577,
-                "period_days": 7.120098628321799
+                "period_days": 7.120098628321799,
+                "planetary_class": {
+                  "code": "D",
+                  "title": "Dwarf Planet (Spherical) or Planetoid (Non-spherical)",
+                  "description": "Smaller planetoids and dwarf planets that are geologically inactive. Class D planetary bodies are most often found as moons and/or asteroids.",
+                  "lifeforms": "Extremophiles only",
+                  "placement_note": null
+                }
               },
               {
                 "id": "m1",
                 "mass_earth": 0.0042448130704371345,
                 "radius_earth": 0.22883466484480822,
                 "orbit_radius_au": 0.0021632012503707164,
-                "period_days": 4.573442008797127
+                "period_days": 4.573442008797127,
+                "planetary_class": {
+                  "code": "P",
+                  "title": "Aquarian",
+                  "description": "Terrestrial worlds similar to Class O planets with an abundance of surface water, however almost all of it is locked in frozen ice. Liquid water may be present under the ice but at extreme depths.",
+                  "lifeforms": "simple plant and animal life",
+                  "placement_note": null
+                }
               },
               {
                 "id": "m2",
                 "mass_earth": 0.08530454132389086,
                 "radius_earth": 0.5144728738890175,
                 "orbit_radius_au": 0.001258913289952689,
-                "period_days": 2.03044633770023
+                "period_days": 2.03044633770023,
+                "planetary_class": {
+                  "code": "P",
+                  "title": "Aquarian",
+                  "description": "Terrestrial worlds similar to Class O planets with an abundance of surface water, however almost all of it is locked in frozen ice. Liquid water may be present under the ice but at extreme depths.",
+                  "lifeforms": "simple plant and animal life",
+                  "placement_note": null
+                }
               }
-            ]
+            ],
+            "planetary_class": {
+              "code": "J",
+              "title": "Gas Giant",
+              "description": "These are Gas Giants less than 140,000 km in diameter. They are mainly comprised of gases and could have a solid rocky or metallic core. They can have many moons as well as water ice rings.",
+              "lifeforms": "Extremophiles only",
+              "placement_note": "Ice Giant"
+            }
           }
         ],
         "belts": []
@@ -869,7 +1072,14 @@
             "radius_earth": 1.6453023670765716,
             "period_days": 109.36051987970379,
             "id": "p0",
-            "moons": []
+            "moons": [],
+            "planetary_class": {
+              "code": "J",
+              "title": "Gas Giant",
+              "description": "These are Gas Giants less than 140,000 km in diameter. They are mainly comprised of gases and could have a solid rocky or metallic core. They can have many moons as well as water ice rings.",
+              "lifeforms": "Extremophiles only",
+              "placement_note": null
+            }
           }
         ],
         "belts": [
@@ -917,7 +1127,14 @@
             "radius_earth": 0.7088651382937721,
             "period_days": 101.7758320006327,
             "id": "p0",
-            "moons": []
+            "moons": [],
+            "planetary_class": {
+              "code": "H",
+              "title": "Barren",
+              "description": "These are desert worlds with barren surfaces that are either hot and arid if in closer orbit of the parent star, or covered with icy tundra if in a more distant orbit. These planets have very thin atmospheres, usually of argon, nitrogen, or oxygen.",
+              "lifeforms": "Extremophiles only",
+              "placement_note": null
+            }
           },
           {
             "type": "terrestrial",
@@ -928,7 +1145,14 @@
             "radius_earth": 0.9372854830982933,
             "period_days": 180.89858490095378,
             "id": "p1",
-            "moons": []
+            "moons": [],
+            "planetary_class": {
+              "code": "F",
+              "title": "Geometallic",
+              "description": "Worlds with volcanically active surfaces, heavy metallic cores, and significant concentrations of heavier elements.",
+              "lifeforms": "Flora or Fauna with a metalloid-based biology",
+              "placement_note": null
+            }
           }
         ],
         "belts": [
@@ -990,7 +1214,14 @@
             "radius_earth": 1.5358643420099898,
             "period_days": 0.19341728026776608,
             "id": "p0",
-            "moons": []
+            "moons": [],
+            "planetary_class": {
+              "code": "J",
+              "title": "Gas Giant",
+              "description": "These are Gas Giants less than 140,000 km in diameter. They are mainly comprised of gases and could have a solid rocky or metallic core. They can have many moons as well as water ice rings.",
+              "lifeforms": "Extremophiles only",
+              "placement_note": "Hot Giant"
+            }
           },
           {
             "type": "terrestrial",
@@ -1007,9 +1238,23 @@
                 "mass_earth": 0.00027909024060682945,
                 "radius_earth": 0.10973648764009594,
                 "orbit_radius_au": 7.090603902723373e-06,
-                "period_days": 0.004477291782459789
+                "period_days": 0.004477291782459789,
+                "planetary_class": {
+                  "code": "D",
+                  "title": "Dwarf Planet (Spherical) or Planetoid (Non-spherical)",
+                  "description": "Smaller planetoids and dwarf planets that are geologically inactive. Class D planetary bodies are most often found as moons and/or asteroids.",
+                  "lifeforms": "Extremophiles only",
+                  "placement_note": null
+                }
               }
-            ]
+            ],
+            "planetary_class": {
+              "code": "N",
+              "title": "Reducing",
+              "description": "Barren and rocky terrestrial worlds with extremely high surface temperatures caused by an intense greenhouse effect. Their atmospheres are extremely dense, consisting mainly of carbon dioxide and corrosive sulfides, with water vapor occasionally present. Lifeforms found here are limited to the upper layers of atmosphere.",
+              "lifeforms": "single-celled organisms",
+              "placement_note": null
+            }
           },
           {
             "type": "terrestrial",
@@ -1020,7 +1265,14 @@
             "radius_earth": 0.5528184150110085,
             "period_days": 9.702867469354377,
             "id": "p2",
-            "moons": []
+            "moons": [],
+            "planetary_class": {
+              "code": "M",
+              "title": "Terrestrial",
+              "description": "Geologically active worlds with rocky surfaces and abundant surface water. Their atmospheres most often contain oxygen and nitrogen with other trace gases. Most humanoid lifeforms developed on class M worlds. Class M worlds are considered the most easy to terraform.",
+              "lifeforms": "any",
+              "placement_note": null
+            }
           },
           {
             "type": "sub_neptune",
@@ -1031,7 +1283,14 @@
             "radius_earth": 2.0395437084593464,
             "period_days": 16.41149629390527,
             "id": "p3",
-            "moons": []
+            "moons": [],
+            "planetary_class": {
+              "code": "J",
+              "title": "Gas Giant",
+              "description": "These are Gas Giants less than 140,000 km in diameter. They are mainly comprised of gases and could have a solid rocky or metallic core. They can have many moons as well as water ice rings.",
+              "lifeforms": "Extremophiles only",
+              "placement_note": null
+            }
           }
         ],
         "belts": [
@@ -1084,7 +1343,14 @@
             "radius_earth": 0.9572543561746759,
             "period_days": 0.5422473209561106,
             "id": "p0",
-            "moons": []
+            "moons": [],
+            "planetary_class": {
+              "code": "N",
+              "title": "Reducing",
+              "description": "Barren and rocky terrestrial worlds with extremely high surface temperatures caused by an intense greenhouse effect. Their atmospheres are extremely dense, consisting mainly of carbon dioxide and corrosive sulfides, with water vapor occasionally present. Lifeforms found here are limited to the upper layers of atmosphere.",
+              "lifeforms": "single-celled organisms",
+              "placement_note": null
+            }
           },
           {
             "type": "terrestrial",
@@ -1095,7 +1361,14 @@
             "radius_earth": 0.977650316096234,
             "period_days": 1.033829431382327,
             "id": "p1",
-            "moons": []
+            "moons": [],
+            "planetary_class": {
+              "code": "N",
+              "title": "Reducing",
+              "description": "Barren and rocky terrestrial worlds with extremely high surface temperatures caused by an intense greenhouse effect. Their atmospheres are extremely dense, consisting mainly of carbon dioxide and corrosive sulfides, with water vapor occasionally present. Lifeforms found here are limited to the upper layers of atmosphere.",
+              "lifeforms": "single-celled organisms",
+              "placement_note": null
+            }
           }
         ],
         "belts": []
@@ -1223,7 +1496,14 @@
             "radius_earth": 1.964216445831613,
             "period_days": 10.766485146367879,
             "id": "p0",
-            "moons": []
+            "moons": [],
+            "planetary_class": {
+              "code": "J",
+              "title": "Gas Giant",
+              "description": "These are Gas Giants less than 140,000 km in diameter. They are mainly comprised of gases and could have a solid rocky or metallic core. They can have many moons as well as water ice rings.",
+              "lifeforms": "Extremophiles only",
+              "placement_note": "Hot Giant"
+            }
           }
         ],
         "belts": [
@@ -1285,7 +1565,14 @@
             "radius_earth": 0.6696891034790395,
             "period_days": 46.250175382226374,
             "id": "p0",
-            "moons": []
+            "moons": [],
+            "planetary_class": {
+              "code": "L",
+              "title": "Limited",
+              "description": "Geologically active worlds with barren surfaces that contain little water. Their atmospheres are mainly oxygen and argon with high concentrations of carbon dioxide. Class L worlds are often compatible with terraforming practices.",
+              "lifeforms": "simple plant life",
+              "placement_note": null
+            }
           },
           {
             "type": "ice_giant",
@@ -1302,16 +1589,37 @@
                 "mass_earth": 0.010536315232884617,
                 "radius_earth": 0.29250006304976484,
                 "orbit_radius_au": 0.005560516639806487,
-                "period_days": 16.860045157891122
+                "period_days": 16.860045157891122,
+                "planetary_class": {
+                  "code": "P",
+                  "title": "Aquarian",
+                  "description": "Terrestrial worlds similar to Class O planets with an abundance of surface water, however almost all of it is locked in frozen ice. Liquid water may be present under the ice but at extreme depths.",
+                  "lifeforms": "simple plant and animal life",
+                  "placement_note": null
+                }
               },
               {
                 "id": "m1",
                 "mass_earth": 0.0006537179881721939,
                 "radius_earth": 0.13808783403627056,
                 "orbit_radius_au": 0.005298779831912315,
-                "period_days": 15.68374701711151
+                "period_days": 15.68374701711151,
+                "planetary_class": {
+                  "code": "D",
+                  "title": "Dwarf Planet (Spherical) or Planetoid (Non-spherical)",
+                  "description": "Smaller planetoids and dwarf planets that are geologically inactive. Class D planetary bodies are most often found as moons and/or asteroids.",
+                  "lifeforms": "Extremophiles only",
+                  "placement_note": null
+                }
               }
-            ]
+            ],
+            "planetary_class": {
+              "code": "J",
+              "title": "Gas Giant",
+              "description": "These are Gas Giants less than 140,000 km in diameter. They are mainly comprised of gases and could have a solid rocky or metallic core. They can have many moons as well as water ice rings.",
+              "lifeforms": "Extremophiles only",
+              "placement_note": "Ice Giant"
+            }
           }
         ],
         "belts": [

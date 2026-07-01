@@ -4,12 +4,21 @@ export interface Vec3 {
   z: number;
 }
 
+export interface PlanetaryClass {
+  code: string;
+  title: string;
+  description: string;
+  lifeforms: string;
+  placement_note: string | null;
+}
+
 export interface Moon {
   id: string;
   mass_earth: number;
   radius_earth: number;
   orbit_radius_au: number;
   period_days: number;
+  planetary_class: PlanetaryClass;
 }
 
 export type PlanetType =
@@ -29,6 +38,7 @@ export interface Planet {
   mass_earth: number;
   radius_earth: number;
   moons: Moon[];
+  planetary_class: PlanetaryClass;
 }
 
 export interface Belt {

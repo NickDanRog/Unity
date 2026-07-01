@@ -101,7 +101,10 @@ export function buildSystemView(star: StarSystem): SystemViewHandle {
       const offset = radiusAu * 2.5;
       moonMesh.position.copy(pos).add(new THREE.Vector3(Math.cos(angle) * offset, 0, Math.sin(angle) * offset));
       moonMesh.userData.moon = moon;
+      moonMesh.userData.planet = planet;
+      moonMesh.userData.star = star;
       group.add(moonMesh);
+      pickableMeshes.push(moonMesh);
     });
   }
 

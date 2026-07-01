@@ -21,6 +21,7 @@ import astropy.units as u
 import constants as c
 import stellar
 import constellations
+import trek_classes
 from planetary import estimate_zams_mass_from_luminosity as planetary_estimate_zams_mass
 
 
@@ -275,8 +276,9 @@ def finalize_sector(built: dict, rng: np.random.Generator) -> list[dict]:
 
     for star in built["real_stars"]:
         metallicity = star["metallicity_fe_h"] if star["metallicity_fe_h"] is not None else 0.0
+        age = star["age_gyr"] if star["age_gyr"] is not None else trek_classes.DEFAULT_REAL_STAR_AGE_GYR
         star["planetary_system"] = planetary.generate_planetary_system(
-            rng, star["zams_mass_solar"], star["stage"], metallicity
+            rng, star["zams_mass_solar"], star["stage"], metallicity, age
         )
         finalized.append(star)
 
@@ -293,7 +295,7 @@ def finalize_sector(built: dict, rng: np.random.Generator) -> list[dict]:
             companions.append(comp_dict)
 
         planetary_system = planetary.generate_planetary_system(
-            rng, primary.zams_mass_solar, primary.stage, primary.metallicity_fe_h
+            rng, primary.zams_mass_solar, primary.stage, primary.metallicity_fe_h, primary.age_gyr
         )
 
         finalized.append({

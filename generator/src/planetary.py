@@ -38,6 +38,7 @@ import numpy as np
 import rebound
 
 import constants as c
+import trek_classes
 
 EARTH_MASS_IN_SOLAR = c.EARTH_MASS_KG / c.SOLAR_MASS_KG
 JUPITER_MASS_EARTH = 317.8
@@ -260,7 +261,7 @@ def engulfment_radius_au(zams_mass_solar: float) -> float:
 
 
 def generate_planetary_system(rng: np.random.Generator, zams_mass_solar: float, current_stage: str,
-                               metallicity_fe_h: float) -> dict:
+                               metallicity_fe_h: float, age_gyr: float) -> dict:
     ms_luminosity = _ms_luminosity_for_zams(zams_mass_solar)
     zones = zone_bounds(ms_luminosity, zams_mass_solar)
 
@@ -276,9 +277,22 @@ def generate_planetary_system(rng: np.random.Generator, zams_mass_solar: float, 
     planets = relax_with_nbody(rng, max(zams_mass_solar, 0.08), candidates)
     planets.sort(key=lambda p: p["a_au"])
 
+    hz_inner_au = zones["habitable_zone_au"]["inner"]
+    hz_outer_au = zones["habitable_zone_au"]["outer"]
+    snow_line_au = zones["snow_line_au"]
+
     for i, p in enumerate(planets):
         p["id"] = f"p{i}"
         p["moons"] = generate_moons(rng, p["type"], p["mass_earth"], p["a_au"], max(zams_mass_solar, 0.08))
+        p["planetary_class"] = trek_classes.classify_planet(
+            p, age_gyr=age_gyr, snow_line_au=snow_line_au,
+            hz_inner_au=hz_inner_au, hz_outer_au=hz_outer_au,
+        )
+        for m in p["moons"]:
+            m["planetary_class"] = trek_classes.classify_moon(
+                m, parent_planet_a_au=p["a_au"], age_gyr=age_gyr,
+                snow_line_au=snow_line_au, hz_inner_au=hz_inner_au, hz_outer_au=hz_outer_au,
+            )
 
     belts = []
     if current_stage == "main_sequence":

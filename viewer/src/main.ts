@@ -63,7 +63,9 @@ renderer.domElement.addEventListener("click", (event) => {
   if (currentView === "sector" && obj.userData.star) {
     showSystemView(obj.userData.star as StarSystem);
   } else if (currentView === "system") {
-    if (obj.userData.planet) {
+    if (obj.userData.moon) {
+      showMoonInfo(obj.userData.moon, obj.userData.planet, obj.userData.star);
+    } else if (obj.userData.planet) {
       showPlanetInfo(obj.userData.planet, obj.userData.star);
     } else if (obj.userData.star) {
       showStarInfo(obj.userData.star);
@@ -177,6 +179,7 @@ function showStarInfo(star: StarSystem) {
 }
 
 function showPlanetInfo(planet: any, star: StarSystem) {
+  const pc = planet.planetary_class;
   infoPanel.innerHTML = `
     <h3>${star.name ?? star.id} ${planet.id}</h3>
     <table>
@@ -187,11 +190,32 @@ function showPlanetInfo(planet: any, star: StarSystem) {
       <tr><td>Orbital period</td><td>${planet.period_days.toFixed(1)} days</td></tr>
       <tr><td>Mass</td><td>${planet.mass_earth.toFixed(3)} M&#8853;</td></tr>
       <tr><td>Radius</td><td>${planet.radius_earth.toFixed(3)} R&#8853;</td></tr>
+      <tr><td>Class</td><td>${pc.code} &mdash; ${pc.title}${pc.placement_note ? ` (${pc.placement_note})` : ""}</td></tr>
+      <tr><td>Description</td><td>${pc.description}</td></tr>
+      <tr><td>Lifeforms</td><td>${pc.lifeforms}</td></tr>
       <tr><td>Moons</td><td>${planet.moons.length}</td></tr>
     </table>
     <button id="back-to-star" class="link-button">&larr; back to ${star.name ?? star.id}</button>
   `;
   document.querySelector("#back-to-star")?.addEventListener("click", () => showStarInfo(star));
+}
+
+function showMoonInfo(moon: any, planet: any, star: StarSystem) {
+  const pc = moon.planetary_class;
+  infoPanel.innerHTML = `
+    <h3>${star.name ?? star.id} ${planet.id} ${moon.id}</h3>
+    <table>
+      <tr><td>Orbit radius</td><td>${moon.orbit_radius_au.toFixed(5)} AU</td></tr>
+      <tr><td>Orbital period</td><td>${moon.period_days.toFixed(2)} days</td></tr>
+      <tr><td>Mass</td><td>${moon.mass_earth.toFixed(5)} M&#8853;</td></tr>
+      <tr><td>Radius</td><td>${moon.radius_earth.toFixed(3)} R&#8853;</td></tr>
+      <tr><td>Class</td><td>${pc.code} &mdash; ${pc.title}${pc.placement_note ? ` (${pc.placement_note})` : ""}</td></tr>
+      <tr><td>Description</td><td>${pc.description}</td></tr>
+      <tr><td>Lifeforms</td><td>${pc.lifeforms}</td></tr>
+    </table>
+    <button id="back-to-planet" class="link-button">&larr; back to ${planet.id}</button>
+  `;
+  document.querySelector("#back-to-planet")?.addEventListener("click", () => showPlanetInfo(planet, star));
 }
 
 function animate() {

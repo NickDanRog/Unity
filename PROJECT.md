@@ -115,8 +115,18 @@ Unity/
             "period_days": 365.25,
             "mass_earth": 1.0,
             "radius_earth": 1.0,
+            "planetary_class": {
+              "code": "M",
+              "title": "Terrestrial",
+              "description": "Geologically active worlds with rocky surfaces and abundant surface water...",
+              "lifeforms": "any",
+              "placement_note": null
+            },
             "moons": [
-              { "id": "m0", "mass_earth": 0.012, "radius_earth": 0.27, "orbit_radius_au": 0.0026, "period_days": 27.3 }
+              {
+                "id": "m0", "mass_earth": 0.012, "radius_earth": 0.27, "orbit_radius_au": 0.0026, "period_days": 27.3,
+                "planetary_class": { "code": "D", "title": "Dwarf Planet (Spherical) or Planetoid (Non-spherical)", "description": "...", "lifeforms": "Extremophiles only", "placement_note": null }
+              }
             ]
           }
         ],
@@ -190,6 +200,83 @@ real Flamsteed numbering is RA-ordered within a constellation). The
 derived from HYG — no additional CC BY-SA attribution implications beyond
 what's already in `data/catalogs/README.md`.
 
+## Planetary classification scheme (`generator/src/trek_classes.py`)
+
+Every planet and moon gets a fictional, non-scientific Star Trek-style class
+(letter codes A-Q for terrestrial-style worlds, I/J for gaseous worlds),
+layered on top of — and never changing — the existing physical generation.
+`type` (terrestrial/sub_neptune/gas_giant/ice_giant/dwarf_planet) still
+drives all mass/radius/moon-rate/zone-weighting logic exactly as before;
+`planetary_class` is a pure, deterministic derived/display field computed
+from properties that already exist (orbital zone relative to the frost
+line/habitable zone, mass tier, star age, eccentricity).
+
+**Source**: the class titles/descriptions/lifeforms are transcribed
+verbatim from a user-authored reference doc (`.claude/planet_classes.md`,
+which lives in a gitignored directory and isn't committed as-is —
+`trek_classes.py` is its canonical tracked home going forward; two obvious
+typos in the source — "start's" → "star's", "fluctuatez" → "fluctuates" —
+were silently corrected during transcription).
+
+**Type-identity mapping (gaseous worlds)**: `gas_giant` → Class I (Gas
+Supergiant) always; `ice_giant` and `sub_neptune` → Class J (Gas Giant)
+always. This is a `type`-identity mapping, not a live diameter check — it
+works because `gas_giant`'s radius formula in `planetary.py` sits right at/
+above the real 140,000 km Class I/J threshold almost regardless of mass,
+while `ice_giant` stays well under it. `sub_neptune` extends the Class J
+bucket downward (the doc gives J no lower bound). An informal
+`placement_note` ("Hot Giant" if inside the habitable zone, "Ice Giant" if
+past the frost line) is computed alongside J.
+
+**Decision tree (terrestrial/dwarf_planet types)**, first match wins:
+1. `e > 0.3` → Class Q (Variable), overriding everything below. Moons have
+   no eccentricity field today, so **Class Q is planet-only in practice**.
+2. `type == dwarf_planet` → Class D (matches the doc's explicit Pluto
+   example).
+3. For moons only: `radius_earth < 0.15` → Class D (most generated moons
+   are much smaller than Luna; this routes the majority there, matching the
+   doc's "most often found as moons" framing, while letting rare
+   Luna-or-bigger moons fall through to the full tree).
+4. Age gate: `age_gyr < 1.0` → young tree (A/B/C/E); else → mature tree
+   (F/G/H/K/L/M/N/O/P). Real HYG catalog stars have no real age data
+   (`age_gyr: None`) and default to a nominal 5.0 Gyr (mature) — consistent
+   with how `metallicity_fe_h` already defaults to 0.0 for them.
+5. **Young tree**: outside the frost line → C (Geoinactive); within the
+   frost line and `age_gyr < 0.1` ("still actively forming") → E
+   (Geoplastic); else `mass_earth < 0.5` → A (Geothermal), else → B
+   (Geomorteus). E is distinguished by a very-young age sub-threshold rather
+   than mass, matching the doc's "transitional...eventually transforms"
+   framing (an early draft tried a mass-based split and put E backwards
+   relative to its own "small" description — fixed before implementation).
+6. **Mature tree**: within the habitable zone → L (Limited) if in the outer
+   25% of the zone by fraction, else O (Pelagic) if `mass_earth >= 1.8`, else
+   M (Terrestrial). Past the frost line → P (Aquarian) if `mass_earth <
+   0.5`, else K (Adaptable, + `placement_note: "Transjovian"`). Within the
+   frost line but outside the habitable zone → G (Geocrystalline) if
+   `mass_earth >= 1.8`; **H (Barren) if `mass_earth < 0.5`** (a deliberate
+   carve-out — an early draft left H mathematically unreachable since every
+   zone bucket was otherwise claimed by another class; H's "very thin
+   atmosphere" trait fits low-gravity bodies better than F/G/N's more
+   geologically-active profiles); otherwise N (Reducing) in the hotter
+   sub-band, F (Geometallic) in the cooler sub-band.
+
+Class F deliberately ignores stellar metallicity (real catalog stars lack
+that data; weighting by it would make real vs. procedural systems behave
+inconsistently). Mass-tier thresholds (0.5/1.8 Earth masses), the moon
+Class-D radius cutoff (0.15 Earth radii), and several zone tie-breaks (e.g.
+M vs. O, F vs. G vs. N) are implementation judgment calls — the source doc
+gives no numeric bounds for any class and several classes share identical
+"anywhere" placement text. See `trek_classes.py` for the exact constants;
+they're tunable without restructuring the tree.
+
+No new randomness is introduced anywhere in this scheme — every branch above
+resolves deterministically from already-generated values, so it needs no
+isolated RNG stream (unlike the naming overhaul) and cannot perturb
+positions/masses/orbits when a sector is regenerated. Verified: regenerating
+`sector_042.json` produced a diff containing *only* new `planetary_class`
+fields (and the `generated_at` timestamp) — every other field, at every
+level, was byte-identical.
+
 ## Status / next steps
 
 - [x] Requirements gathering (data source, canon fidelity, tech stack, deployment,
@@ -230,6 +317,17 @@ what's already in `data/catalogs/README.md`.
       (0 name collisions). `sector_042.json` regenerated — confirmed
       byte-identical star positions/properties/planets versus the prior
       version (only `name` fields and `generated_at` changed).
+- [x] Star Trek planetary classification system (user-requested): every
+      planet and moon gets a fictional class (A-Q/I/J) via a new
+      `generator/src/trek_classes.py` module — see the "Planetary
+      classification scheme" section above for the full tree, the two fixes
+      applied during planning (Class H's unreachability, Class E's backwards
+      mass tie-break), and the judgment calls involved. `age_gyr` now threads
+      through `generate_planetary_system()`. Viewer shows the classification
+      in the info panel for both planets and moons (moons are clickable for
+      the first time — `viewer/src/systemView.ts` pickable-meshes fix).
+      `sector_042.json` regenerated and verified field-for-field identical
+      except for the new `planetary_class` additions.
 
 ## Known limitations / follow-ups (not yet requested by user, just noted)
 
@@ -275,6 +373,14 @@ judgment calls — worth knowing if results look off or need tuning. All are in
   procedural stars, real catalog priority chain (proper/Bayer-Flamsteed/
   HIP/HD/HYG-id) for real stars, numbers assigned in generation order (not
   true right-ascension order), no fabricated secondary catalog numbers.
+- **Planetary classification** (`trek_classes.py`): see the dedicated
+  "Planetary classification scheme" section above. Fictional, non-scientific
+  — a derived/display layer, not new physics. Mass-tier thresholds, the moon
+  Class-D radius cutoff, and several zone tie-breaks (M vs. O, F vs. G vs.
+  N) are implementation judgment calls, since the source doc gives no
+  numeric bounds and several classes share identical "anywhere" placement
+  text. Class Q (eccentricity-triggered) is planet-only in practice — moons
+  have no eccentricity field in the current schema.
 - **IMF & main-sequence relations** (`stellar.py`): Kroupa (2001) piecewise
   IMF (0.08–50 Msun) via inverse-transform sampling. Mass→luminosity and
   mass→radius use standard piecewise power-law textbook approximations
