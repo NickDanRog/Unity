@@ -1,0 +1,1327 @@
+{
+  "schema_version": "0.1.0",
+  "generator_version": "0.1.0",
+  "sector_id": "sector_042",
+  "name": "Sector 042",
+  "seed": 42,
+  "generated_at": "2026-07-01T18:29:23.281538+00:00",
+  "region": {
+    "shape": "cube",
+    "size_ly": 20.0,
+    "center_galactic": {
+      "l_deg": 135.0,
+      "b_deg": 0.0,
+      "distance_from_sol_ly": 120.0
+    }
+  },
+  "stars": [
+    {
+      "id": "s-hyg-0000",
+      "name": null,
+      "source": "hyg",
+      "hyg_catalog_id": 8846,
+      "position_ly": {
+        "x": 8.270780189340984,
+        "y": -6.573693018333538,
+        "z": 1.7428242779009182
+      },
+      "stage": "main_sequence",
+      "spectral_type": "K5V",
+      "mass_solar": 0.6331403617108158,
+      "zams_mass_solar": 0.6331403617108158,
+      "radius_solar": 0.6179997283492035,
+      "luminosity_solar": 0.16069412530128768,
+      "temperature_k": 4648.70706545726,
+      "age_gyr": null,
+      "metallicity_fe_h": null,
+      "multiplicity": "single",
+      "companions": [],
+      "distance_from_sol_ly": 123.17099910646057,
+      "planetary_system": {
+        "habitable_zone_au": {
+          "inner": 0.3808233817459375,
+          "outer": 0.6694474184375954
+        },
+        "bodies": [],
+        "belts": [
+          {
+            "id": "belt-main",
+            "inner_au": 0.9741061238343455,
+            "outer_au": 1.190574151353089
+          }
+        ]
+      }
+    },
+    {
+      "id": "s-hyg-0001",
+      "name": null,
+      "source": "hyg",
+      "hyg_catalog_id": 13426,
+      "position_ly": {
+        "x": -4.941172143900052,
+        "y": 2.9098711758778997,
+        "z": -1.789064428245675
+      },
+      "stage": "main_sequence",
+      "spectral_type": "K5V",
+      "mass_solar": 0.7004868712316823,
+      "zams_mass_solar": 0.7004868712316823,
+      "radius_solar": 0.7692463288310507,
+      "luminosity_solar": 0.24076868456124456,
+      "temperature_k": 4609.92230888725,
+      "age_gyr": null,
+      "metallicity_fe_h": null,
+      "multiplicity": "single",
+      "companions": [],
+      "distance_from_sol_ly": 117.53371227400443,
+      "planetary_system": {
+        "habitable_zone_au": {
+          "inner": 0.46614776392955387,
+          "outer": 0.8194387008024789
+        },
+        "bodies": [
+          {
+            "type": "gas_giant",
+            "a_au": 2.074530818965934,
+            "e": 0.07899027906323276,
+            "inc_deg": 2.198347774355113,
+            "mass_earth": 57.19365602276004,
+            "radius_earth": 10.822358145615215,
+            "period_days": 1303.842197012845,
+            "id": "p0",
+            "moons": [
+              {
+                "id": "m0",
+                "mass_earth": 0.012890180449238092,
+                "radius_earth": 0.3088658758662947,
+                "orbit_radius_au": 0.006966814836369929,
+                "period_days": 16.205471934421823
+              },
+              {
+                "id": "m1",
+                "mass_earth": 0.001302745051161824,
+                "radius_earth": 0.16634587914941382,
+                "orbit_radius_au": 0.0031669988539330457,
+                "period_days": 4.966862533450581
+              }
+            ]
+          },
+          {
+            "type": "dwarf_planet",
+            "a_au": 12.396252992751917,
+            "e": 0.0689567590505302,
+            "inc_deg": 1.754421128989634,
+            "mass_earth": 0.007686627532027876,
+            "radius_earth": 0.2321243769985973,
+            "period_days": 19047.328255565997,
+            "id": "p1",
+            "moons": []
+          }
+        ],
+        "belts": [
+          {
+            "id": "belt-outer",
+            "inner_au": 17.07572861552471,
+            "outer_au": 27.748059000227656
+          }
+        ]
+      }
+    },
+    {
+      "id": "s-0002",
+      "name": null,
+      "source": "procedural",
+      "hyg_catalog_id": null,
+      "position_ly": {
+        "x": 5.479120971119267,
+        "y": -1.2224312049589532,
+        "z": 7.171958398227648
+      },
+      "stage": "main_sequence",
+      "spectral_type": "M1V",
+      "mass_solar": 0.4101063093084632,
+      "zams_mass_solar": 0.4101063093084632,
+      "radius_solar": 0.49013663024134435,
+      "luminosity_solar": 0.02960667748384311,
+      "temperature_k": 3419.9138050830024,
+      "age_gyr": 0.9417734788764953,
+      "metallicity_fe_h": -0.26043590137246364,
+      "multiplicity": "single",
+      "companions": [],
+      "planetary_system": {
+        "habitable_zone_au": {
+          "inner": 0.16346261477527027,
+          "outer": 0.28735007018389613
+        },
+        "bodies": [],
+        "belts": [
+          {
+            "id": "belt-outer",
+            "inner_au": 5.9878936780835845,
+            "outer_au": 9.730327226885825
+          }
+        ]
+      }
+    },
+    {
+      "id": "s-0003",
+      "name": null,
+      "source": "procedural",
+      "hyg_catalog_id": null,
+      "position_ly": {
+        "x": 5.721286105539075,
+        "y": -7.4377273464890825,
+        "z": -0.9922812420886569
+      },
+      "stage": "main_sequence",
+      "spectral_type": "M2V",
+      "mass_solar": 0.1726459495462091,
+      "zams_mass_solar": 0.1726459495462091,
+      "radius_solar": 0.24531557090866704,
+      "luminosity_solar": 0.004047506377872997,
+      "temperature_k": 2939.4132691334003,
+      "age_gyr": 9.267649888486018,
+      "metallicity_fe_h": 0.01320613951224321,
+      "multiplicity": "single",
+      "companions": [],
+      "planetary_system": {
+        "habitable_zone_au": {
+          "inner": 0.06043901476720464,
+          "outer": 0.10624542595919131
+        },
+        "bodies": [
+          {
+            "type": "sub_neptune",
+            "a_au": 0.035148039156809745,
+            "e": 0.04653436387321011,
+            "inc_deg": 2.43597381601197,
+            "mass_earth": 2.5523850948791766,
+            "radius_earth": 1.7381940457239757,
+            "period_days": 5.7924684907485435,
+            "id": "p0",
+            "moons": []
+          }
+        ],
+        "belts": []
+      }
+    },
+    {
+      "id": "s-0004",
+      "name": null,
+      "source": "procedural",
+      "hyg_catalog_id": null,
+      "position_ly": {
+        "x": -1.131716023453377,
+        "y": -5.455225564304462,
+        "z": 1.0916957403166965
+      },
+      "stage": "main_sequence",
+      "spectral_type": "M3V",
+      "mass_solar": 0.09023317924717486,
+      "zams_mass_solar": 0.09023317924717486,
+      "radius_solar": 0.14597988175924392,
+      "luminosity_solar": 0.0009100604327836342,
+      "temperature_k": 2623.9005878313965,
+      "age_gyr": 8.27631171992582,
+      "metallicity_fe_h": -0.00998518219725058,
+      "multiplicity": "single",
+      "companions": [],
+      "planetary_system": {
+        "habitable_zone_au": {
+          "inner": 0.028658847509752196,
+          "outer": 0.050379237201353864
+        },
+        "bodies": [
+          {
+            "type": "terrestrial",
+            "a_au": 0.0031654527771560765,
+            "e": 0.08790388070777744,
+            "inc_deg": 4.690955765855536,
+            "mass_earth": 0.7868313063624978,
+            "radius_earth": 0.9373203379522168,
+            "period_days": 0.21655258386433346,
+            "id": "p0",
+            "moons": []
+          },
+          {
+            "type": "sub_neptune",
+            "a_au": 0.021533213426306787,
+            "e": 0.17672554243737215,
+            "inc_deg": 2.769936950827977,
+            "mass_earth": 8.255089492332214,
+            "radius_earth": 3.474288298298609,
+            "period_days": 3.8416599539675502,
+            "id": "p1",
+            "moons": []
+          },
+          {
+            "type": "sub_neptune",
+            "a_au": 0.07005422061805211,
+            "e": 0.5792610822643466,
+            "inc_deg": 3.563596699220687,
+            "mass_earth": 5.461627485554144,
+            "radius_earth": 2.7228268496181007,
+            "period_days": 22.54380882873712,
+            "id": "p2",
+            "moons": []
+          }
+        ],
+        "belts": [
+          {
+            "id": "belt-outer",
+            "inner_au": 1.0498188350940805,
+            "outer_au": 1.7059556070278807
+          }
+        ]
+      }
+    },
+    {
+      "id": "s-0005",
+      "name": null,
+      "source": "procedural",
+      "hyg_catalog_id": null,
+      "position_ly": {
+        "x": -2.9094806374026323,
+        "y": 9.413960487898066,
+        "z": 7.862422426443953
+      },
+      "stage": "main_sequence",
+      "spectral_type": "K8V",
+      "mass_solar": 0.5298598214609215,
+      "zams_mass_solar": 0.5298598214609215,
+      "radius_solar": 0.6016290400313058,
+      "luminosity_solar": 0.0788213656708597,
+      "temperature_k": 3942.9649424655972,
+      "age_gyr": 1.9463870785196757,
+      "metallicity_fe_h": 0.10646183711066975,
+      "multiplicity": "binary",
+      "companions": [
+        {
+          "stage": "main_sequence",
+          "spectral_type": "M1V",
+          "mass_solar": 0.39283202795620553,
+          "zams_mass_solar": 0.39283202795620553,
+          "radius_solar": 0.47354964043491526,
+          "luminosity_solar": 0.026816597939846705,
+          "temperature_k": 3394.2551608025024,
+          "age_gyr": 7.447621559078171,
+          "metallicity_fe_h": -0.08128300327692312,
+          "separation_au": 20.104877559398517,
+          "eccentricity": 0.6086540117627328
+        }
+      ],
+      "planetary_system": {
+        "habitable_zone_au": {
+          "inner": 0.26671385887866955,
+          "outer": 0.4688548887656613
+        },
+        "bodies": [
+          {
+            "type": "terrestrial",
+            "a_au": 0.19338468868729577,
+            "e": 0.10324041727583136,
+            "inc_deg": 2.468412234139396,
+            "mass_earth": 1.3844913831773717,
+            "radius_earth": 1.0918132724257463,
+            "period_days": 42.67262480310568,
+            "id": "p0",
+            "moons": []
+          },
+          {
+            "type": "sub_neptune",
+            "a_au": 0.3373978869566202,
+            "e": 0.05671487706944725,
+            "inc_deg": 2.0350912018564467,
+            "mass_earth": 9.520746941847506,
+            "radius_earth": 3.779339468360644,
+            "period_days": 98.3376338465843,
+            "id": "p1",
+            "moons": []
+          },
+          {
+            "type": "sub_neptune",
+            "a_au": 0.5452006807540207,
+            "e": 0.060101173534178806,
+            "inc_deg": 2.0688111767602835,
+            "mass_earth": 8.777607142789451,
+            "radius_earth": 3.602399902545461,
+            "period_days": 201.99550970451722,
+            "id": "p2",
+            "moons": []
+          },
+          {
+            "type": "ice_giant",
+            "a_au": 6.269913555926374,
+            "e": 0.07233126917911993,
+            "inc_deg": 1.4470211755520483,
+            "mass_earth": 21.075280651895817,
+            "radius_earth": 4.0530403764054075,
+            "period_days": 7877.425942530928,
+            "id": "p3",
+            "moons": []
+          }
+        ],
+        "belts": [
+          {
+            "id": "belt-outer",
+            "inner_au": 9.770149777871266,
+            "outer_au": 15.876493389040807
+          }
+        ]
+      }
+    },
+    {
+      "id": "s-0006",
+      "name": null,
+      "source": "procedural",
+      "hyg_catalog_id": null,
+      "position_ly": {
+        "x": -0.6088837744838411,
+        "y": -6.2105728183142865,
+        "z": -7.401569893290567
+      },
+      "stage": "main_sequence",
+      "spectral_type": "M2V",
+      "mass_solar": 0.22262390639176755,
+      "zams_mass_solar": 0.22262390639176755,
+      "radius_solar": 0.30064739088713216,
+      "luminosity_solar": 0.007263450377690999,
+      "temperature_k": 3073.1470820565273,
+      "age_gyr": 2.2690934905088413,
+      "metallicity_fe_h": 0.13011855756494023,
+      "multiplicity": "binary",
+      "companions": [
+        {
+          "stage": "main_sequence",
+          "spectral_type": "M1V",
+          "mass_solar": 0.413720744718698,
+          "zams_mass_solar": 0.413720744718698,
+          "radius_solar": 0.49358941557993186,
+          "luminosity_solar": 0.030210270983714375,
+          "temperature_k": 3425.1694244160058,
+          "age_gyr": 3.123666413820411,
+          "metallicity_fe_h": -0.13310194145773888,
+          "separation_au": 1655.9889327158462,
+          "eccentricity": 0.6224776132763125
+        }
+      ],
+      "planetary_system": {
+        "habitable_zone_au": {
+          "inner": 0.0809645846396196,
+          "outer": 0.14232721720859445
+        },
+        "bodies": [
+          {
+            "type": "sub_neptune",
+            "a_au": 0.04473730582886091,
+            "e": 0.045534112493317506,
+            "inc_deg": 2.4660643710754178,
+            "mass_earth": 8.977094054359657,
+            "radius_earth": 3.6504811269410737,
+            "period_days": 7.325024215677938,
+            "id": "p0",
+            "moons": []
+          }
+        ],
+        "belts": []
+      }
+    },
+    {
+      "id": "s-0007",
+      "name": null,
+      "source": "procedural",
+      "hyg_catalog_id": null,
+      "position_ly": {
+        "x": -4.233437921395118,
+        "y": 3.6499100794995094,
+        "z": -7.204950327813804
+      },
+      "stage": "main_sequence",
+      "spectral_type": "M2V",
+      "mass_solar": 0.11846258115198828,
+      "zams_mass_solar": 0.11846258115198828,
+      "radius_solar": 0.18149512024994466,
+      "luminosity_solar": 0.0017020196730969544,
+      "temperature_k": 2751.9148378593372,
+      "age_gyr": 0.07362269751005512,
+      "metallicity_fe_h": 0.05782387973799683,
+      "multiplicity": "single",
+      "companions": [],
+      "planetary_system": {
+        "habitable_zone_au": {
+          "inner": 0.03919276406391876,
+          "outer": 0.06889675367025717
+        },
+        "bodies": [
+          {
+            "type": "gas_giant",
+            "a_au": 0.14699649561394978,
+            "e": 0.11033451078427457,
+            "inc_deg": 1.9845528138415858,
+            "mass_earth": 541.2311435793523,
+            "radius_earth": 11.440481693393375,
+            "period_days": 59.40315832722657,
+            "id": "p0",
+            "moons": [
+              {
+                "id": "m0",
+                "mass_earth": 0.014995255452666188,
+                "radius_earth": 0.3217418424915657,
+                "orbit_radius_au": 0.00041140762176174406,
+                "period_days": 0.07559643595923961
+              },
+              {
+                "id": "m1",
+                "mass_earth": 0.04276884453287155,
+                "radius_earth": 0.42697694905269223,
+                "orbit_radius_au": 0.0008234168470441506,
+                "period_days": 0.21405355435401535
+              }
+            ]
+          }
+        ],
+        "belts": []
+      }
+    },
+    {
+      "id": "s-0008",
+      "name": null,
+      "source": "procedural",
+      "hyg_catalog_id": null,
+      "position_ly": {
+        "x": 4.1033075725267025,
+        "y": 5.614580620439359,
+        "z": -0.8216844892332009
+      },
+      "stage": "main_sequence",
+      "spectral_type": "M1V",
+      "mass_solar": 0.28384243311092044,
+      "zams_mass_solar": 0.28384243311092044,
+      "radius_solar": 0.3651420561367748,
+      "luminosity_solar": 0.012700057119306845,
+      "temperature_k": 3206.614946842157,
+      "age_gyr": 1.3979699812765745,
+      "metallicity_fe_h": 0.2989882622468792,
+      "multiplicity": "single",
+      "companions": [],
+      "planetary_system": {
+        "habitable_zone_au": {
+          "inner": 0.10705980361542994,
+          "outer": 0.1881998653029137
+        },
+        "bodies": [
+          {
+            "type": "terrestrial",
+            "a_au": 0.0577525766626347,
+            "e": 0.05540061719226262,
+            "inc_deg": 0.2613683579244602,
+            "mass_earth": 2.2124472907386035,
+            "radius_earth": 1.2621802136323004,
+            "period_days": 9.515064399154086,
+            "id": "p0",
+            "moons": []
+          },
+          {
+            "type": "terrestrial",
+            "a_au": 0.11528907929644643,
+            "e": 0.06587905699925073,
+            "inc_deg": 3.373482405049338,
+            "mass_earth": 0.9287301446173073,
+            "radius_earth": 0.9802349347781467,
+            "period_days": 26.83736601848388,
+            "id": "p1",
+            "moons": []
+          },
+          {
+            "type": "terrestrial",
+            "a_au": 0.20004583183680086,
+            "e": 0.04399127854402066,
+            "inc_deg": 2.837187192154138,
+            "mass_earth": 0.49457783539535694,
+            "radius_earth": 0.8268816520942595,
+            "period_days": 61.341287966745405,
+            "id": "p2",
+            "moons": []
+          }
+        ],
+        "belts": [
+          {
+            "id": "belt-outer",
+            "inner_au": 3.9217696482283815,
+            "outer_au": 6.37287567837112
+          }
+        ]
+      }
+    },
+    {
+      "id": "s-0009",
+      "name": null,
+      "source": "procedural",
+      "hyg_catalog_id": null,
+      "position_ly": {
+        "x": -0.5780758771373495,
+        "y": 1.3047221296237765,
+        "z": 5.299977148320512
+      },
+      "stage": "main_sequence",
+      "spectral_type": "M1V",
+      "mass_solar": 0.34107434651644347,
+      "zams_mass_solar": 0.34107434651644347,
+      "radius_solar": 0.4229404709769986,
+      "luminosity_solar": 0.019376737871325943,
+      "temperature_k": 3311.363566919848,
+      "age_gyr": 5.535794006579958,
+      "metallicity_fe_h": 0.142245315958571,
+      "multiplicity": "binary",
+      "companions": [
+        {
+          "stage": "main_sequence",
+          "spectral_type": "M2V",
+          "mass_solar": 0.20209126248389625,
+          "zams_mass_solar": 0.20209126248389625,
+          "radius_solar": 0.2782518302006276,
+          "luminosity_solar": 0.005814162572044069,
+          "temperature_k": 3021.5452351512295,
+          "age_gyr": 2.145846728195292,
+          "metallicity_fe_h": -0.03826086497632298,
+          "separation_au": 2591.8644984946222,
+          "eccentricity": 0.48367291206490026
+        }
+      ],
+      "planetary_system": {
+        "habitable_zone_au": {
+          "inner": 0.13224033397141607,
+          "outer": 0.2324645870865946
+        },
+        "bodies": [
+          {
+            "type": "terrestrial",
+            "a_au": 0.09851118444893167,
+            "e": 0.038588266471061616,
+            "inc_deg": 2.268689130604263,
+            "mass_earth": 1.2261358203683577,
+            "radius_earth": 1.0761771354274559,
+            "period_days": 19.33747949832678,
+            "id": "p0",
+            "moons": []
+          },
+          {
+            "type": "terrestrial",
+            "a_au": 0.18573843248225386,
+            "e": 0.053836751309466344,
+            "inc_deg": 1.6958541467930455,
+            "mass_earth": 0.12122270828220039,
+            "radius_earth": 0.5656758984170235,
+            "period_days": 50.06409055476316,
+            "id": "p1",
+            "moons": []
+          },
+          {
+            "type": "sub_neptune",
+            "a_au": 0.3286890785300956,
+            "e": 0.028173299039515497,
+            "inc_deg": 1.5326563693069317,
+            "mass_earth": 5.676719592513164,
+            "radius_earth": 2.785591900305095,
+            "period_days": 117.85308566253252,
+            "id": "p2",
+            "moons": []
+          }
+        ],
+        "belts": []
+      }
+    },
+    {
+      "id": "s-0010",
+      "name": null,
+      "source": "procedural",
+      "hyg_catalog_id": null,
+      "position_ly": {
+        "x": -8.83394516621868,
+        "y": -4.372322159560069,
+        "z": -4.128124844666328
+      },
+      "stage": "main_sequence",
+      "spectral_type": "M1V",
+      "mass_solar": 0.3690267437336259,
+      "zams_mass_solar": 0.3690267437336259,
+      "radius_solar": 0.45044966974130274,
+      "luminosity_solar": 0.02322527529163948,
+      "temperature_k": 3357.3251484704238,
+      "age_gyr": 5.570321523412783,
+      "metallicity_fe_h": 0.031707938215342846,
+      "multiplicity": "single",
+      "companions": [],
+      "planetary_system": {
+        "habitable_zone_au": {
+          "inner": 0.14477848925411754,
+          "outer": 0.2545053442677645
+        },
+        "bodies": [],
+        "belts": [
+          {
+            "id": "belt-outer",
+            "inner_au": 5.3034646589929375,
+            "outer_au": 8.618130070863524
+          }
+        ]
+      }
+    },
+    {
+      "id": "s-0011",
+      "name": null,
+      "source": "procedural",
+      "hyg_catalog_id": null,
+      "position_ly": {
+        "x": -1.8722627711985886,
+        "y": 6.280407693320694,
+        "z": -6.660541601845922
+      },
+      "stage": "main_sequence",
+      "spectral_type": "M3V",
+      "mass_solar": 0.08346013898509777,
+      "zams_mass_solar": 0.08346013898509777,
+      "radius_solar": 0.1371460433857787,
+      "luminosity_solar": 0.0007605535088269335,
+      "temperature_k": 2588.3149723352785,
+      "age_gyr": 0.9004786077564175,
+      "metallicity_fe_h": -0.23916792911780793,
+      "multiplicity": "single",
+      "companions": [],
+      "planetary_system": {
+        "habitable_zone_au": {
+          "inner": 0.026199227883972217,
+          "outer": 0.046055484806561686
+        },
+        "bodies": [],
+        "belts": [
+          {
+            "id": "belt-main",
+            "inner_au": 0.06701486711373947,
+            "outer_au": 0.08190705980568158
+          },
+          {
+            "id": "belt-outer",
+            "inner_au": 0.9597190845918245,
+            "outer_au": 1.559543512461715
+          }
+        ]
+      }
+    },
+    {
+      "id": "s-0012",
+      "name": null,
+      "source": "procedural",
+      "hyg_catalog_id": null,
+      "position_ly": {
+        "x": -6.774564419327964,
+        "y": 0.020895502067270755,
+        "z": -6.953757945736632
+      },
+      "stage": "main_sequence",
+      "spectral_type": "M1V",
+      "mass_solar": 0.4088093492773582,
+      "zams_mass_solar": 0.4088093492773582,
+      "radius_solar": 0.48889619302679427,
+      "luminosity_solar": 0.029391768649307686,
+      "temperature_k": 3418.018624393181,
+      "age_gyr": 4.461562755740307,
+      "metallicity_fe_h": -0.019697096901884724,
+      "multiplicity": "binary",
+      "companions": [
+        {
+          "stage": "main_sequence",
+          "spectral_type": "M2V",
+          "mass_solar": 0.1690749825377305,
+          "zams_mass_solar": 0.1690749825377305,
+          "radius_solar": 0.24124786632716716,
+          "luminosity_solar": 0.0038575391631690942,
+          "temperature_k": 2928.6816621256285,
+          "age_gyr": 0.87649919316101,
+          "metallicity_fe_h": -0.2645399224708805,
+          "separation_au": 7040.291774325838,
+          "eccentricity": 0.9531949909161331
+        }
+      ],
+      "planetary_system": {
+        "habitable_zone_au": {
+          "inner": 0.1628682633480206,
+          "outer": 0.2863052629380994
+        },
+        "bodies": [
+          {
+            "type": "sub_neptune",
+            "a_au": 0.015334144134555187,
+            "e": 0.11584283497322963,
+            "inc_deg": 2.8312015041447434,
+            "mass_earth": 7.290077173222604,
+            "radius_earth": 3.228582989266831,
+            "period_days": 1.0847151397367076,
+            "id": "p0",
+            "moons": []
+          },
+          {
+            "type": "terrestrial",
+            "a_au": 0.02242072694827196,
+            "e": 0.17646104597604206,
+            "inc_deg": 4.147552216858048,
+            "mass_earth": 0.6735696236581596,
+            "radius_earth": 0.8988004334658235,
+            "period_days": 1.9178360475026086,
+            "id": "p1",
+            "moons": []
+          },
+          {
+            "type": "sub_neptune",
+            "a_au": 0.29358550720424575,
+            "e": 0.07227598420814522,
+            "inc_deg": 1.5729785995899885,
+            "mass_earth": 7.115025203317552,
+            "radius_earth": 3.18261497021172,
+            "period_days": 90.87168658161836,
+            "id": "p2",
+            "moons": []
+          },
+          {
+            "type": "ice_giant",
+            "a_au": 3.0746652334008946,
+            "e": 0.0798398857482383,
+            "inc_deg": 4.411032101206377,
+            "mass_earth": 21.496751878377196,
+            "radius_earth": 4.077188337969848,
+            "period_days": 3079.643809515641,
+            "id": "p3",
+            "moons": [
+              {
+                "id": "m0",
+                "mass_earth": 0.00039389390145556073,
+                "radius_earth": 0.12043491191650542,
+                "orbit_radius_au": 0.0029057537967174577,
+                "period_days": 7.120098628321799
+              },
+              {
+                "id": "m1",
+                "mass_earth": 0.0042448130704371345,
+                "radius_earth": 0.22883466484480822,
+                "orbit_radius_au": 0.0021632012503707164,
+                "period_days": 4.573442008797127
+              },
+              {
+                "id": "m2",
+                "mass_earth": 0.08530454132389086,
+                "radius_earth": 0.5144728738890175,
+                "orbit_radius_au": 0.001258913289952689,
+                "period_days": 2.03044633770023
+              }
+            ]
+          }
+        ],
+        "belts": []
+      }
+    },
+    {
+      "id": "s-0013",
+      "name": null,
+      "source": "procedural",
+      "hyg_catalog_id": null,
+      "position_ly": {
+        "x": 3.9941426762149916,
+        "y": -4.682600770809609,
+        "z": 9.383527546954479
+      },
+      "stage": "main_sequence",
+      "spectral_type": "K8V",
+      "mass_solar": 0.5305346922047026,
+      "zams_mass_solar": 0.5305346922047026,
+      "radius_solar": 0.6022419872803819,
+      "luminosity_solar": 0.0792237056582996,
+      "temperature_k": 3945.977415722496,
+      "age_gyr": 7.168901891589956,
+      "metallicity_fe_h": -0.18672353600197542,
+      "multiplicity": "binary",
+      "companions": [
+        {
+          "stage": "main_sequence",
+          "spectral_type": "G3V",
+          "mass_solar": 0.9946395098760836,
+          "zams_mass_solar": 0.9946395098760836,
+          "radius_solar": 0.9957093041688823,
+          "luminosity_solar": 0.9787298333246258,
+          "temperature_k": 5753.41559774424,
+          "age_gyr": 4.557762898336111,
+          "metallicity_fe_h": -0.3454640846384698,
+          "separation_au": 16.74273859381426,
+          "eccentricity": 0.7610647600184205
+        }
+      ],
+      "planetary_system": {
+        "habitable_zone_au": {
+          "inner": 0.2673937066511016,
+          "outer": 0.4700499895866734
+        },
+        "bodies": [
+          {
+            "type": "sub_neptune",
+            "a_au": 0.362313756393164,
+            "e": 0.020509063071205716,
+            "inc_deg": 1.4239743759960755,
+            "mass_earth": 2.325509798601575,
+            "radius_earth": 1.6453023670765716,
+            "period_days": 109.36051987970379,
+            "id": "p0",
+            "moons": []
+          }
+        ],
+        "belts": [
+          {
+            "id": "belt-main",
+            "inner_au": 0.6839649549075547,
+            "outer_au": 0.8359571671092336
+          }
+        ]
+      }
+    },
+    {
+      "id": "s-0014",
+      "name": null,
+      "source": "procedural",
+      "hyg_catalog_id": null,
+      "position_ly": {
+        "x": -6.464544341215365,
+        "y": 7.1322856818475096,
+        "z": 5.170390596704202
+      },
+      "stage": "main_sequence",
+      "spectral_type": "M0V",
+      "mass_solar": 0.4387499868301162,
+      "zams_mass_solar": 0.4387499868301162,
+      "radius_solar": 0.517337182065522,
+      "luminosity_solar": 0.03705684711562487,
+      "temperature_k": 3520.9235254406735,
+      "age_gyr": 4.320930397751037,
+      "metallicity_fe_h": 0.004370429104688576,
+      "multiplicity": "single",
+      "companions": [],
+      "planetary_system": {
+        "habitable_zone_au": {
+          "inner": 0.18287647339625576,
+          "outer": 0.3214775900755233
+        },
+        "bodies": [
+          {
+            "type": "terrestrial",
+            "a_au": 0.32416799793552975,
+            "e": 0.05372376002064194,
+            "inc_deg": 2.554011131585839,
+            "mass_earth": 0.2795966220516202,
+            "radius_earth": 0.7088651382937721,
+            "period_days": 101.7758320006327,
+            "id": "p0",
+            "moons": []
+          },
+          {
+            "type": "terrestrial",
+            "a_au": 0.4756611118727115,
+            "e": 0.09526119034361012,
+            "inc_deg": 2.430240588486892,
+            "mass_earth": 0.7867229457972595,
+            "radius_earth": 0.9372854830982933,
+            "period_days": 180.89858490095378,
+            "id": "p1",
+            "moons": []
+          }
+        ],
+        "belts": [
+          {
+            "id": "belt-outer",
+            "inner_au": 6.6990539728312655,
+            "outer_au": 10.885962705850806
+          }
+        ]
+      }
+    },
+    {
+      "id": "s-0015",
+      "name": null,
+      "source": "procedural",
+      "hyg_catalog_id": null,
+      "position_ly": {
+        "x": 2.9969320310963994,
+        "y": -8.311113577202217,
+        "z": -1.683851956587807
+      },
+      "stage": "main_sequence",
+      "spectral_type": "M3V",
+      "mass_solar": 0.08648953516436077,
+      "zams_mass_solar": 0.08648953516436077,
+      "radius_solar": 0.14111424301782327,
+      "luminosity_solar": 0.000825551234071962,
+      "temperature_k": 2604.515251729558,
+      "age_gyr": 4.9399081924451895,
+      "metallicity_fe_h": 0.16702224918291572,
+      "multiplicity": "binary",
+      "companions": [
+        {
+          "stage": "main_sequence",
+          "spectral_type": "M1V",
+          "mass_solar": 0.2988734221403654,
+          "zams_mass_solar": 0.2988734221403654,
+          "radius_solar": 0.3805308200901573,
+          "luminosity_solar": 0.014300414231222398,
+          "temperature_k": 3235.7023049458453,
+          "age_gyr": 1.705929685368861,
+          "metallicity_fe_h": -0.185315188281105,
+          "separation_au": 210.9815889629019,
+          "eccentricity": 0.5889565387486899
+        }
+      ],
+      "planetary_system": {
+        "habitable_zone_au": {
+          "inner": 0.027295787014664837,
+          "outer": 0.0479831203310424
+        },
+        "bodies": [
+          {
+            "type": "sub_neptune",
+            "a_au": 0.002894650614341668,
+            "e": 0.1039534965687859,
+            "inc_deg": 0.8646863045775951,
+            "mass_earth": 2.069437434766982,
+            "radius_earth": 1.5358643420099898,
+            "period_days": 0.19341728026776608,
+            "id": "p0",
+            "moons": []
+          },
+          {
+            "type": "terrestrial",
+            "a_au": 0.02459876843156034,
+            "e": 0.05063669868205479,
+            "inc_deg": 1.5905015547124206,
+            "mass_earth": 0.7899276233735317,
+            "radius_earth": 0.9383148104194333,
+            "period_days": 4.791601988599489,
+            "id": "p1",
+            "moons": [
+              {
+                "id": "m0",
+                "mass_earth": 0.00027909024060682945,
+                "radius_earth": 0.10973648764009594,
+                "orbit_radius_au": 7.090603902723373e-06,
+                "period_days": 0.004477291782459789
+              }
+            ]
+          },
+          {
+            "type": "terrestrial",
+            "a_au": 0.0393721860715782,
+            "e": 0.180888943466642,
+            "inc_deg": 2.6225304237549714,
+            "mass_earth": 0.11132734636985389,
+            "radius_earth": 0.5528184150110085,
+            "period_days": 9.702867469354377,
+            "id": "p2",
+            "moons": []
+          },
+          {
+            "type": "sub_neptune",
+            "a_au": 0.055895145627830586,
+            "e": 0.012367586602071086,
+            "inc_deg": 1.6325995155159858,
+            "mass_earth": 3.9271467581810797,
+            "radius_earth": 2.0395437084593464,
+            "period_days": 16.41149629390527,
+            "id": "p3",
+            "moons": []
+          }
+        ],
+        "belts": [
+          {
+            "id": "belt-main",
+            "inner_au": 0.06981974994277428,
+            "outer_au": 0.08533524993005745
+          },
+          {
+            "id": "belt-outer",
+            "inner_au": 0.9998877769582489,
+            "outer_au": 1.6248176375571544
+          }
+        ]
+      }
+    },
+    {
+      "id": "s-0016",
+      "name": null,
+      "source": "procedural",
+      "hyg_catalog_id": null,
+      "position_ly": {
+        "x": 1.818309829628335,
+        "y": -9.54392257940605,
+        "z": 9.171184264828906
+      },
+      "stage": "main_sequence",
+      "spectral_type": "M2V",
+      "mass_solar": 0.22636358052118458,
+      "zams_mass_solar": 0.22636358052118458,
+      "radius_solar": 0.30468090985666163,
+      "luminosity_solar": 0.007547148789705033,
+      "temperature_k": 3082.119183001767,
+      "age_gyr": 7.827352272502862,
+      "metallicity_fe_h": 0.16762531357887622,
+      "multiplicity": "single",
+      "companions": [],
+      "planetary_system": {
+        "habitable_zone_au": {
+          "inner": 0.08253061118584298,
+          "outer": 0.14508012703195558
+        },
+        "bodies": [
+          {
+            "type": "terrestrial",
+            "a_au": 0.007931155724418383,
+            "e": 0.14776200731678998,
+            "inc_deg": 2.952617886360644,
+            "mass_earth": 0.8506108752951,
+            "radius_earth": 0.9572543561746759,
+            "period_days": 0.5422473209561106,
+            "id": "p0",
+            "moons": []
+          },
+          {
+            "type": "terrestrial",
+            "a_au": 0.012194694574307044,
+            "e": 0.0941853447520174,
+            "inc_deg": 1.6588742423892853,
+            "mass_earth": 0.9196927424457626,
+            "radius_earth": 0.977650316096234,
+            "period_days": 1.033829431382327,
+            "id": "p1",
+            "moons": []
+          }
+        ],
+        "belts": []
+      }
+    },
+    {
+      "id": "s-0017",
+      "name": null,
+      "source": "procedural",
+      "hyg_catalog_id": null,
+      "position_ly": {
+        "x": -0.18586011290958204,
+        "y": 8.756529099499659,
+        "z": 1.4345610475215071
+      },
+      "stage": "main_sequence",
+      "spectral_type": "M2V",
+      "mass_solar": 0.22138629533856702,
+      "zams_mass_solar": 0.22138629533856702,
+      "radius_solar": 0.2993095584835489,
+      "luminosity_solar": 0.007170914124733318,
+      "temperature_k": 3070.1504603576527,
+      "age_gyr": 2.669756630918936,
+      "metallicity_fe_h": -0.16258821906206522,
+      "multiplicity": "single",
+      "companions": [],
+      "planetary_system": {
+        "habitable_zone_au": {
+          "inner": 0.08044718762997137,
+          "outer": 0.141417687728476
+        },
+        "bodies": [],
+        "belts": [
+          {
+            "id": "belt-main",
+            "inner_au": 0.2057754378324531,
+            "outer_au": 0.2515033129063316
+          }
+        ]
+      }
+    },
+    {
+      "id": "s-0018",
+      "name": null,
+      "source": "procedural",
+      "hyg_catalog_id": null,
+      "position_ly": {
+        "x": -1.2217707938990667,
+        "y": -9.567758402393391,
+        "z": 6.525838483887156
+      },
+      "stage": "main_sequence",
+      "spectral_type": "G5V",
+      "mass_solar": 0.947105289875147,
+      "zams_mass_solar": 0.947105289875147,
+      "radius_solar": 0.957455525527976,
+      "luminosity_solar": 0.8046241236874849,
+      "temperature_k": 5586.827726276183,
+      "age_gyr": 1.4024908899861077,
+      "metallicity_fe_h": -0.20713075056516234,
+      "multiplicity": "binary",
+      "companions": [
+        {
+          "stage": "main_sequence",
+          "spectral_type": "M2V",
+          "mass_solar": 0.14096983062150706,
+          "zams_mass_solar": 0.14096983062150706,
+          "radius_solar": 0.20859358219393695,
+          "luminosity_solar": 0.0025393235784402736,
+          "temperature_k": 2836.9740452395185,
+          "age_gyr": 6.594226346919018,
+          "metallicity_fe_h": 0.35358598271597663,
+          "separation_au": 1187.3806512263113,
+          "eccentricity": 0.3282391596928931
+        }
+      ],
+      "planetary_system": {
+        "habitable_zone_au": {
+          "inner": 0.8521580086040118,
+          "outer": 1.4980040782828419
+        },
+        "bodies": [],
+        "belts": [
+          {
+            "id": "belt-main",
+            "inner_au": 2.1797304851660515,
+            "outer_au": 2.6641150374251743
+          }
+        ]
+      }
+    },
+    {
+      "id": "s-0019",
+      "name": null,
+      "source": "procedural",
+      "hyg_catalog_id": null,
+      "position_ly": {
+        "x": 8.320236902752157,
+        "y": -5.395720182102384,
+        "z": -9.251748876476405
+      },
+      "stage": "main_sequence",
+      "spectral_type": "M1V",
+      "mass_solar": 0.27342014917744795,
+      "zams_mass_solar": 0.27342014917744795,
+      "radius_solar": 0.35437609055384794,
+      "luminosity_solar": 0.011653007410231496,
+      "temperature_k": 3185.6908028880325,
+      "age_gyr": 3.7092228386243873,
+      "metallicity_fe_h": -0.16427733584487725,
+      "multiplicity": "single",
+      "companions": [],
+      "planetary_system": {
+        "habitable_zone_au": {
+          "inner": 0.10255164156528127,
+          "outer": 0.180274990962126
+        },
+        "bodies": [
+          {
+            "type": "sub_neptune",
+            "a_au": 0.061934502388995324,
+            "e": 0.08422582038379856,
+            "inc_deg": 1.0343136001001019,
+            "mass_earth": 3.1400104234458888,
+            "radius_earth": 1.964216445831613,
+            "period_days": 10.766485146367879,
+            "id": "p0",
+            "moons": []
+          }
+        ],
+        "belts": [
+          {
+            "id": "belt-main",
+            "inner_au": 0.2623163042143511,
+            "outer_au": 0.3206088162619847
+          }
+        ]
+      }
+    },
+    {
+      "id": "s-0020",
+      "name": null,
+      "source": "procedural",
+      "hyg_catalog_id": null,
+      "position_ly": {
+        "x": -3.6572221435456935,
+        "y": 9.057987901394899,
+        "z": -4.181643237197628
+      },
+      "stage": "main_sequence",
+      "spectral_type": "M1V",
+      "mass_solar": 0.24618611598280693,
+      "zams_mass_solar": 0.24618611598280693,
+      "radius_solar": 0.32584483797383845,
+      "luminosity_solar": 0.009154487083889766,
+      "temperature_k": 3127.7310667531674,
+      "age_gyr": 2.5596509056760275,
+      "metallicity_fe_h": -0.1309575390858781,
+      "multiplicity": "binary",
+      "companions": [
+        {
+          "stage": "main_sequence",
+          "spectral_type": "M2V",
+          "mass_solar": 0.2012922852725749,
+          "zams_mass_solar": 0.2012922852725749,
+          "radius_solar": 0.2773714164631304,
+          "luminosity_solar": 0.0057614292882465735,
+          "temperature_k": 3019.451299183226,
+          "age_gyr": 9.92375564055837,
+          "metallicity_fe_h": 0.0345175835444239,
+          "separation_au": 987.2612193926224,
+          "eccentricity": 0.9438180390724289
+        }
+      ],
+      "planetary_system": {
+        "habitable_zone_au": {
+          "inner": 0.09089512964516037,
+          "outer": 0.15978407000780825
+        },
+        "bodies": [
+          {
+            "type": "terrestrial",
+            "a_au": 0.15803922459967812,
+            "e": 0.08473724892122497,
+            "inc_deg": 0.5457910132620359,
+            "mass_earth": 0.22650930451574314,
+            "radius_earth": 0.6696891034790395,
+            "period_days": 46.250175382226374,
+            "id": "p0",
+            "moons": []
+          },
+          {
+            "type": "ice_giant",
+            "a_au": 4.140565081983539,
+            "e": 0.06612116796700337,
+            "inc_deg": 1.0971963548894594,
+            "mass_earth": 26.86559034447643,
+            "radius_earth": 4.359210456666749,
+            "period_days": 6201.331224249142,
+            "id": "p1",
+            "moons": [
+              {
+                "id": "m0",
+                "mass_earth": 0.010536315232884617,
+                "radius_earth": 0.29250006304976484,
+                "orbit_radius_au": 0.005560516639806487,
+                "period_days": 16.860045157891122
+              },
+              {
+                "id": "m1",
+                "mass_earth": 0.0006537179881721939,
+                "radius_earth": 0.13808783403627056,
+                "orbit_radius_au": 0.005298779831912315,
+                "period_days": 15.68374701711151
+              }
+            ]
+          }
+        ],
+        "belts": [
+          {
+            "id": "belt-main",
+            "inner_au": 0.23250017372393655,
+            "outer_au": 0.28416687899592247
+          }
+        ]
+      }
+    }
+  ]
+}

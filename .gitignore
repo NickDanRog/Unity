@@ -1,0 +1,13 @@
+# Python
+generator/.venv/
+generator/__pycache__/
+generator/**/__pycache__/
+*.pyc
+
+# Node / Vite
+viewer/node_modules/
+viewer/dist/
+
+# OS
+.DS_Store
+Thumbs.db
