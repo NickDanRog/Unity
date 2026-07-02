@@ -434,9 +434,11 @@ flat zone plane at the same screen position and wins the raycast depth sort.
   system-view zoom — hard to click precisely without zooming in first, and
   moons are smaller/closer-packed than planets so this is more pronounced
   for them. Could enlarge the raycast hit-area independent of visual size.
-- Mouse-wheel zoom (OrbitControls) didn't visibly respond in one automated
-  test click sequence — worth double-checking interactively; drag-to-orbit
-  was not separately tested.
+- Mouse-wheel zoom (OrbitControls) does work (confirmed across several
+  testing sessions) — the earlier note about it "not responding" was a
+  testing-tool artifact (the CLI driver needs a `--` before a negative wheel
+  delta, e.g. `mousewheel -- 0 -500`, or it misparses the argument), not an
+  app bug. Drag-to-orbit still hasn't been separately verified.
 - Only `sector_042.json` is wired up in the viewer (`SECTOR_JSON_URL` is
   hardcoded in `viewer/src/main.ts`). Loading/switching between multiple
   generated sectors would need a small picker UI.
