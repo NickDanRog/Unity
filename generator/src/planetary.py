@@ -39,6 +39,7 @@ import rebound
 
 import constants as c
 import trek_classes
+import nomenclature
 
 EARTH_MASS_IN_SOLAR = c.EARTH_MASS_KG / c.SOLAR_MASS_KG
 JUPITER_MASS_EARTH = 317.8
@@ -236,7 +237,7 @@ def generate_moons(rng: np.random.Generator, planet_type: str, planet_mass_earth
 
     hill_r_au = _hill_radius_au(planet_a_au, planet_mass_earth, star_mass_solar)
     moons = []
-    for i in range(n_moons):
+    for _ in range(n_moons):
         mass_fraction = 10 ** rng.uniform(-5, -2)
         moon_mass_earth = planet_mass_earth * mass_fraction
         moon_radius_earth = max(moon_mass_earth, 1e-6) ** 0.27
@@ -245,12 +246,18 @@ def generate_moons(rng: np.random.Generator, planet_type: str, planet_mass_earth
             (orbit_radius_au * c.AU_KM) ** 3 / (c.G_KM3_KG_S2 * planet_mass_earth * c.EARTH_MASS_KG)
         ) / 86400.0
         moons.append({
-            "id": f"m{i}",
             "mass_earth": moon_mass_earth,
             "radius_earth": moon_radius_earth,
             "orbit_radius_au": orbit_radius_au,
             "period_days": period_days,
         })
+
+    # Ordered innermost-first so ids/names (assigned by the caller) read as
+    # "closest moon first", matching the user-facing alphabetical naming
+    # scheme (see nomenclature.letter_designation).
+    moons.sort(key=lambda m: m["orbit_radius_au"])
+    for i, m in enumerate(moons):
+        m["id"] = f"m{i}"
     return moons
 
 
@@ -283,7 +290,10 @@ def generate_planetary_system(rng: np.random.Generator, zams_mass_solar: float, 
 
     for i, p in enumerate(planets):
         p["id"] = f"p{i}"
+        p["name"] = nomenclature.roman_numeral(i + 1)
         p["moons"] = generate_moons(rng, p["type"], p["mass_earth"], p["a_au"], max(zams_mass_solar, 0.08))
+        for j, m in enumerate(p["moons"]):
+            m["name"] = f"{p['name']}-{nomenclature.letter_designation(j)}"
         p["planetary_class"] = trek_classes.classify_planet(
             p, age_gyr=age_gyr, snow_line_au=snow_line_au,
             hz_inner_au=hz_inner_au, hz_outer_au=hz_outer_au,
@@ -298,10 +308,10 @@ def generate_planetary_system(rng: np.random.Generator, zams_mass_solar: float, 
     if current_stage == "main_sequence":
         if rng.random() < 0.4:
             sl = zones["snow_line_au"]
-            belts.append({"id": "belt-main", "inner_au": 0.9 * sl, "outer_au": 1.1 * sl})
+            belts.append({"id": "belt-main", "type": "asteroid_belt", "inner_au": 0.9 * sl, "outer_au": 1.1 * sl})
         if rng.random() < 0.5:
             outer_lo, outer_hi = zones["outer"]
-            belts.append({"id": "belt-outer", "inner_au": outer_hi * 0.8, "outer_au": outer_hi * 1.3})
+            belts.append({"id": "belt-outer", "type": "kuiper_belt", "inner_au": outer_hi * 0.8, "outer_au": outer_hi * 1.3})
 
     return {
         "habitable_zone_au": zones["habitable_zone_au"],

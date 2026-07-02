@@ -136,6 +136,49 @@ html, body {
   color: #ffd28a;
 }
 
+#info-panel tr.hoverable {
+  cursor: help;
+}
+
+#info-panel tr.hoverable td:last-child {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+}
+
+#info-panel tr.hoverable:hover td {
+  color: #ffd28a;
+}
+
+#class-modal {
+  display: none;
+  position: fixed;
+  z-index: 20;
+  background: rgba(10, 10, 18, 0.96);
+  border: 1px solid #3a3a55;
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #e6e6f0;
+  width: 300px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+.class-modal-section + .class-modal-section {
+  margin-top: 10px;
+}
+
+#class-modal strong {
+  color: #ffd28a;
+  display: block;
+  margin-bottom: 4px;
+}
+
+#class-modal p {
+  margin: 0;
+}
+
 .link-button:hover {
   text-decoration: underline;
 }

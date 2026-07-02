@@ -14,6 +14,7 @@ export interface PlanetaryClass {
 
 export interface Moon {
   id: string;
+  name: string;
   mass_earth: number;
   radius_earth: number;
   orbit_radius_au: number;
@@ -30,6 +31,7 @@ export type PlanetType =
 
 export interface Planet {
   id: string;
+  name: string;
   type: PlanetType;
   a_au: number;
   e: number;
@@ -43,6 +45,7 @@ export interface Planet {
 
 export interface Belt {
   id: string;
+  type: "asteroid_belt" | "kuiper_belt";
   inner_au: number;
   outer_au: number;
 }

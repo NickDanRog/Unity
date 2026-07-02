@@ -58,6 +58,7 @@ Unity/
       sector.py               # region geometry, coordinate transforms, hybrid star placement
       planetary.py            # planetary system generation + rebound N-body relaxation
       trek_classes.py          # Star Trek-style planetary/moon classification (A-Q, I/J)
+      nomenclature.py          # Roman numeral / letter designation helpers for planet & moon names
       schema.py                # canonical data model (dataclasses) for JSON output
       generate.py              # CLI entry point
   viewer/                     # Vite + TypeScript + Three.js static frontend
@@ -109,6 +110,7 @@ Unity/
         "bodies": [
           {
             "id": "p0",
+            "name": "I",
             "type": "terrestrial | sub_neptune | gas_giant | ice_giant | dwarf_planet",
             "a_au": 1.0,
             "e": 0.0167,
@@ -125,14 +127,14 @@ Unity/
             },
             "moons": [
               {
-                "id": "m0", "mass_earth": 0.012, "radius_earth": 0.27, "orbit_radius_au": 0.0026, "period_days": 27.3,
+                "id": "m0", "name": "I-A", "mass_earth": 0.012, "radius_earth": 0.27, "orbit_radius_au": 0.0026, "period_days": 27.3,
                 "planetary_class": { "code": "D", "title": "Dwarf Planet (Spherical) or Planetoid (Non-spherical)", "description": "...", "lifeforms": "Extremophiles only", "placement_note": null }
               }
             ]
           }
         ],
         "belts": [
-          { "id": "belt-main", "inner_au": 2.4, "outer_au": 3.0 }
+          { "id": "belt-main", "type": "asteroid_belt", "inner_au": 2.4, "outer_au": 3.0 }
         ]
       }
     }
@@ -278,6 +280,78 @@ positions/masses/orbits when a sector is regenerated. Verified: regenerating
 fields (and the `generated_at` timestamp) — every other field, at every
 level, was byte-identical.
 
+**Info panel display**: the full `description`/`lifeforms` text is not shown
+inline in the planet/moon info panel table — only the class code/title/
+placement_note. Hovering the "Class" row reveals a popover (anchored to the
+left of the info panel) with two labeled sections, "Details on planetary
+class" (description) and "Potential lifeforms" (lifeforms).
+
+## Planet & moon nomenclature (`generator/src/nomenclature.py`)
+
+Planets and moons get a human-facing `name` field (separate from their
+internal `id`, which is unchanged and keeps driving all cross-references):
+
+- **Planets** are named by orbital order from the star using Roman numerals
+  — the closest planet is "I", the second "II", and so on (e.g. the display
+  name for a planet is `{star name} {roman numeral}`, such as "10
+  Cassiopeiae III"). Order comes directly from the existing `a_au`-sorted
+  `bodies` list in `planetary.py` — no new sorting logic needed.
+- **Moons** are named relative to their parent planet using alphabetical
+  designations, ordered innermost-first: the closest moon of a planet is
+  "A", the second "B", etc., producing a combined moon name like
+  `{planet's roman numeral}-{letter}` (e.g. "45 Cassiopeiae II-A" for the
+  closest moon of that system's second planet). This required a behavior
+  change in `generate_moons()`: moons are now sorted by `orbit_radius_au`
+  before their `id`s are assigned (previously `id`s were assigned in
+  generation order, which had no particular relationship to distance) — a
+  harmless internal reordering, verified via a regeneration diff that
+  compared old vs. new moon sets by value (ignoring `id`/`name`) rather than
+  by list position.
+- `letter_designation()` follows spreadsheet-style bijective base-26 (A-Z,
+  then AA, AB, ...) in case a planet ever has more than 26 moons (not
+  expected given current moon-count rates, but handled defensively).
+- Regenerating `sector_042.json` after this change was verified the same
+  way as the classification change above: every field byte-identical except
+  the new `name` fields (and moon list order, which is now
+  distance-sorted — confirmed to contain the same set of moons by value).
+
+## System-view zone visualization (habitable zone, asteroid belt, Kuiper belt)
+
+The habitable zone and each belt render as a distinct annular band in the
+system view, styled to be visually disambiguated at a glance:
+
+| Zone | Outline color | Fill color |
+|---|---|---|
+| Habitable zone | `#41FF05` | `#144F00` |
+| Asteroid belt | `#995300` | `#613100` |
+| Kuiper belt | `#003D8A` | `#011D40` |
+
+Each band is a filled ring (high opacity, ~55%, so it reads as a solid zone
+rather than a faint tint) plus two separate outline circles at the inner and
+outer radius, in `viewer/src/systemView.ts`'s `createZoneRing()` helper —
+shared by the habitable-zone and belt rendering paths rather than duplicated.
+Colors live in `viewer/src/colors.ts` (`colorForZoneKind`).
+
+Belts now carry a `type: "asteroid_belt" | "kuiper_belt"` field
+(`generator/src/planetary.py`) so the viewer doesn't need to infer the kind
+from the `id` string — `belt-main` (near the frost line) is always
+`asteroid_belt`, `belt-outer` (the outer/scattered-disk zone) is always
+`kuiper_belt`.
+
+**Hover behavior**: hovering any zone/belt band (the filled ring, not just
+its edge) shows a tooltip with a short description, the start/end distance
+from the star (`inner_au`/`outer_au`), and the band's radial width
+(`outer_au - inner_au`, labeled "Radius" per the request — this is the belt's
+*thickness*, not a single circular radius, since an annulus doesn't have one).
+This reuses the same floating-tooltip element as the sector view's star
+hover (`#star-tooltip` in `viewer/src/main.ts`), generalized to branch on
+the current view (sector → star hover, system → zone hover) rather than
+adding a second tooltip element. Zone meshes are added to the same
+`pickableMeshes` array used for click targets; verified this doesn't break
+clicking planets/moons that sit visually inside a zone band, since a
+planet/moon's sphere always renders slightly closer to the camera than the
+flat zone plane at the same screen position and wins the raycast depth sort.
+
 ## Status / next steps
 
 - [x] Requirements gathering (data source, canon fidelity, tech stack, deployment,
@@ -329,6 +403,30 @@ level, was byte-identical.
       the first time — `viewer/src/systemView.ts` pickable-meshes fix).
       `sector_042.json` regenerated and verified field-for-field identical
       except for the new `planetary_class` additions.
+- [x] Planet/moon nomenclature (user-requested): planets are now named by
+      Roman numeral orbital order ("10 Cassiopeiae III"), moons by
+      alphabetical designation relative to their parent planet
+      ("45 Cassiopeiae II-A") — see the "Planet & moon nomenclature" section
+      above (`generator/src/nomenclature.py`). Moons are now sorted by
+      `orbit_radius_au` before id/name assignment. The info panel's
+      Description/Lifeforms fields for planetary class moved from always-
+      visible table rows to a hover-triggered popover on the "Class" row
+      (`viewer/src/main.ts`), labeled "Details on planetary class" and
+      "Potential lifeforms" per the user's spec. Verified live in-browser
+      (Roman numeral headers, hover popover) and via a regeneration diff
+      (byte-identical except new `name` fields and distance-sorted moon
+      order). Follow-up: the planetary-class value in the info panel now
+      has a dotted underline (`viewer/src/style.css`) as a visual affordance
+      that it's hoverable.
+- [x] Zone/belt visualization (user-requested): habitable zone, asteroid
+      belt, and Kuiper belt each get distinct outline/fill colors and a
+      hover tooltip (description + start/end AU + radial width) — see the
+      "System-view zone visualization" section above. Belts gained a
+      `type` field (`generator/src/planetary.py`) to distinguish asteroid
+      vs. Kuiper belts without string-matching ids. Verified live in-browser
+      for all three zone kinds on a system with both belts present, and
+      confirmed planet/moon clicking still works correctly with zone meshes
+      added to the pickable-objects list.
 
 ## Known limitations / follow-ups (not yet requested by user, just noted)
 

@@ -4,7 +4,7 @@
   "sector_id": "sector_042",
   "name": "Sector 042",
   "seed": 42,
-  "generated_at": "2026-07-01T23:18:27.814976+00:00",
+  "generated_at": "2026-07-02T16:10:49.280286+00:00",
   "region": {
     "shape": "cube",
     "size_ly": 20.0,
@@ -46,6 +46,7 @@
         "belts": [
           {
             "id": "belt-main",
+            "type": "asteroid_belt",
             "inner_au": 0.9741061238343455,
             "outer_au": 1.190574151353089
           }
@@ -89,13 +90,15 @@
             "radius_earth": 10.822358145615215,
             "period_days": 1303.842197012845,
             "id": "p0",
+            "name": "I",
             "moons": [
               {
+                "mass_earth": 0.001302745051161824,
+                "radius_earth": 0.16634587914941382,
+                "orbit_radius_au": 0.0031669988539330457,
+                "period_days": 4.966862533450581,
                 "id": "m0",
-                "mass_earth": 0.012890180449238092,
-                "radius_earth": 0.3088658758662947,
-                "orbit_radius_au": 0.006966814836369929,
-                "period_days": 16.205471934421823,
+                "name": "I-A",
                 "planetary_class": {
                   "code": "P",
                   "title": "Aquarian",
@@ -105,11 +108,12 @@
                 }
               },
               {
+                "mass_earth": 0.012890180449238092,
+                "radius_earth": 0.3088658758662947,
+                "orbit_radius_au": 0.006966814836369929,
+                "period_days": 16.205471934421823,
                 "id": "m1",
-                "mass_earth": 0.001302745051161824,
-                "radius_earth": 0.16634587914941382,
-                "orbit_radius_au": 0.0031669988539330457,
-                "period_days": 4.966862533450581,
+                "name": "I-B",
                 "planetary_class": {
                   "code": "P",
                   "title": "Aquarian",
@@ -136,6 +140,7 @@
             "radius_earth": 0.2321243769985973,
             "period_days": 19047.328255565997,
             "id": "p1",
+            "name": "II",
             "moons": [],
             "planetary_class": {
               "code": "D",
@@ -149,6 +154,7 @@
         "belts": [
           {
             "id": "belt-outer",
+            "type": "kuiper_belt",
             "inner_au": 17.07572861552471,
             "outer_au": 27.748059000227656
           }
@@ -185,6 +191,7 @@
         "belts": [
           {
             "id": "belt-outer",
+            "type": "kuiper_belt",
             "inner_au": 5.9878936780835845,
             "outer_au": 9.730327226885825
           }
@@ -227,6 +234,7 @@
             "radius_earth": 1.7381940457239757,
             "period_days": 5.7924684907485435,
             "id": "p0",
+            "name": "I",
             "moons": [],
             "planetary_class": {
               "code": "J",
@@ -276,6 +284,7 @@
             "radius_earth": 0.9373203379522168,
             "period_days": 0.21655258386433346,
             "id": "p0",
+            "name": "I",
             "moons": [],
             "planetary_class": {
               "code": "N",
@@ -294,6 +303,7 @@
             "radius_earth": 3.474288298298609,
             "period_days": 3.8416599539675502,
             "id": "p1",
+            "name": "II",
             "moons": [],
             "planetary_class": {
               "code": "J",
@@ -312,6 +322,7 @@
             "radius_earth": 2.7228268496181007,
             "period_days": 22.54380882873712,
             "id": "p2",
+            "name": "III",
             "moons": [],
             "planetary_class": {
               "code": "J",
@@ -325,6 +336,7 @@
         "belts": [
           {
             "id": "belt-outer",
+            "type": "kuiper_belt",
             "inner_au": 1.0498188350940805,
             "outer_au": 1.7059556070278807
           }
@@ -381,6 +393,7 @@
             "radius_earth": 1.0918132724257463,
             "period_days": 42.67262480310568,
             "id": "p0",
+            "name": "I",
             "moons": [],
             "planetary_class": {
               "code": "N",
@@ -399,6 +412,7 @@
             "radius_earth": 3.779339468360644,
             "period_days": 98.3376338465843,
             "id": "p1",
+            "name": "II",
             "moons": [],
             "planetary_class": {
               "code": "J",
@@ -417,6 +431,7 @@
             "radius_earth": 3.602399902545461,
             "period_days": 201.99550970451722,
             "id": "p2",
+            "name": "III",
             "moons": [],
             "planetary_class": {
               "code": "J",
@@ -435,6 +450,7 @@
             "radius_earth": 4.0530403764054075,
             "period_days": 7877.425942530928,
             "id": "p3",
+            "name": "IV",
             "moons": [],
             "planetary_class": {
               "code": "J",
@@ -448,6 +464,7 @@
         "belts": [
           {
             "id": "belt-outer",
+            "type": "kuiper_belt",
             "inner_au": 9.770149777871266,
             "outer_au": 15.876493389040807
           }
@@ -504,6 +521,7 @@
             "radius_earth": 3.6504811269410737,
             "period_days": 7.325024215677938,
             "id": "p0",
+            "name": "I",
             "moons": [],
             "planetary_class": {
               "code": "J",
@@ -553,13 +571,15 @@
             "radius_earth": 11.440481693393375,
             "period_days": 59.40315832722657,
             "id": "p0",
+            "name": "I",
             "moons": [
               {
-                "id": "m0",
                 "mass_earth": 0.014995255452666188,
                 "radius_earth": 0.3217418424915657,
                 "orbit_radius_au": 0.00041140762176174406,
                 "period_days": 0.07559643595923961,
+                "id": "m0",
+                "name": "I-A",
                 "planetary_class": {
                   "code": "C",
                   "title": "Geoinactive",
@@ -569,11 +589,12 @@
                 }
               },
               {
-                "id": "m1",
                 "mass_earth": 0.04276884453287155,
                 "radius_earth": 0.42697694905269223,
                 "orbit_radius_au": 0.0008234168470441506,
                 "period_days": 0.21405355435401535,
+                "id": "m1",
+                "name": "I-B",
                 "planetary_class": {
                   "code": "C",
                   "title": "Geoinactive",
@@ -631,6 +652,7 @@
             "radius_earth": 1.2621802136323004,
             "period_days": 9.515064399154086,
             "id": "p0",
+            "name": "I",
             "moons": [],
             "planetary_class": {
               "code": "G",
@@ -649,6 +671,7 @@
             "radius_earth": 0.9802349347781467,
             "period_days": 26.83736601848388,
             "id": "p1",
+            "name": "II",
             "moons": [],
             "planetary_class": {
               "code": "M",
@@ -667,6 +690,7 @@
             "radius_earth": 0.8268816520942595,
             "period_days": 61.341287966745405,
             "id": "p2",
+            "name": "III",
             "moons": [],
             "planetary_class": {
               "code": "H",
@@ -680,6 +704,7 @@
         "belts": [
           {
             "id": "belt-outer",
+            "type": "kuiper_belt",
             "inner_au": 3.9217696482283815,
             "outer_au": 6.37287567837112
           }
@@ -736,6 +761,7 @@
             "radius_earth": 1.0761771354274559,
             "period_days": 19.33747949832678,
             "id": "p0",
+            "name": "I",
             "moons": [],
             "planetary_class": {
               "code": "N",
@@ -754,6 +780,7 @@
             "radius_earth": 0.5656758984170235,
             "period_days": 50.06409055476316,
             "id": "p1",
+            "name": "II",
             "moons": [],
             "planetary_class": {
               "code": "M",
@@ -772,6 +799,7 @@
             "radius_earth": 2.785591900305095,
             "period_days": 117.85308566253252,
             "id": "p2",
+            "name": "III",
             "moons": [],
             "planetary_class": {
               "code": "J",
@@ -815,6 +843,7 @@
         "belts": [
           {
             "id": "belt-outer",
+            "type": "kuiper_belt",
             "inner_au": 5.3034646589929375,
             "outer_au": 8.618130070863524
           }
@@ -851,11 +880,13 @@
         "belts": [
           {
             "id": "belt-main",
+            "type": "asteroid_belt",
             "inner_au": 0.06701486711373947,
             "outer_au": 0.08190705980568158
           },
           {
             "id": "belt-outer",
+            "type": "kuiper_belt",
             "inner_au": 0.9597190845918245,
             "outer_au": 1.559543512461715
           }
@@ -912,6 +943,7 @@
             "radius_earth": 3.228582989266831,
             "period_days": 1.0847151397367076,
             "id": "p0",
+            "name": "I",
             "moons": [],
             "planetary_class": {
               "code": "J",
@@ -930,6 +962,7 @@
             "radius_earth": 0.8988004334658235,
             "period_days": 1.9178360475026086,
             "id": "p1",
+            "name": "II",
             "moons": [],
             "planetary_class": {
               "code": "N",
@@ -948,6 +981,7 @@
             "radius_earth": 3.18261497021172,
             "period_days": 90.87168658161836,
             "id": "p2",
+            "name": "III",
             "moons": [],
             "planetary_class": {
               "code": "J",
@@ -966,46 +1000,50 @@
             "radius_earth": 4.077188337969848,
             "period_days": 3079.643809515641,
             "id": "p3",
+            "name": "IV",
             "moons": [
               {
+                "mass_earth": 0.08530454132389086,
+                "radius_earth": 0.5144728738890175,
+                "orbit_radius_au": 0.001258913289952689,
+                "period_days": 2.03044633770023,
                 "id": "m0",
+                "name": "IV-A",
+                "planetary_class": {
+                  "code": "P",
+                  "title": "Aquarian",
+                  "description": "Terrestrial worlds similar to Class O planets with an abundance of surface water, however almost all of it is locked in frozen ice. Liquid water may be present under the ice but at extreme depths.",
+                  "lifeforms": "simple plant and animal life",
+                  "placement_note": null
+                }
+              },
+              {
+                "mass_earth": 0.0042448130704371345,
+                "radius_earth": 0.22883466484480822,
+                "orbit_radius_au": 0.0021632012503707164,
+                "period_days": 4.573442008797127,
+                "id": "m1",
+                "name": "IV-B",
+                "planetary_class": {
+                  "code": "P",
+                  "title": "Aquarian",
+                  "description": "Terrestrial worlds similar to Class O planets with an abundance of surface water, however almost all of it is locked in frozen ice. Liquid water may be present under the ice but at extreme depths.",
+                  "lifeforms": "simple plant and animal life",
+                  "placement_note": null
+                }
+              },
+              {
                 "mass_earth": 0.00039389390145556073,
                 "radius_earth": 0.12043491191650542,
                 "orbit_radius_au": 0.0029057537967174577,
                 "period_days": 7.120098628321799,
+                "id": "m2",
+                "name": "IV-C",
                 "planetary_class": {
                   "code": "D",
                   "title": "Dwarf Planet (Spherical) or Planetoid (Non-spherical)",
                   "description": "Smaller planetoids and dwarf planets that are geologically inactive. Class D planetary bodies are most often found as moons and/or asteroids.",
                   "lifeforms": "Extremophiles only",
-                  "placement_note": null
-                }
-              },
-              {
-                "id": "m1",
-                "mass_earth": 0.0042448130704371345,
-                "radius_earth": 0.22883466484480822,
-                "orbit_radius_au": 0.0021632012503707164,
-                "period_days": 4.573442008797127,
-                "planetary_class": {
-                  "code": "P",
-                  "title": "Aquarian",
-                  "description": "Terrestrial worlds similar to Class O planets with an abundance of surface water, however almost all of it is locked in frozen ice. Liquid water may be present under the ice but at extreme depths.",
-                  "lifeforms": "simple plant and animal life",
-                  "placement_note": null
-                }
-              },
-              {
-                "id": "m2",
-                "mass_earth": 0.08530454132389086,
-                "radius_earth": 0.5144728738890175,
-                "orbit_radius_au": 0.001258913289952689,
-                "period_days": 2.03044633770023,
-                "planetary_class": {
-                  "code": "P",
-                  "title": "Aquarian",
-                  "description": "Terrestrial worlds similar to Class O planets with an abundance of surface water, however almost all of it is locked in frozen ice. Liquid water may be present under the ice but at extreme depths.",
-                  "lifeforms": "simple plant and animal life",
                   "placement_note": null
                 }
               }
@@ -1072,6 +1110,7 @@
             "radius_earth": 1.6453023670765716,
             "period_days": 109.36051987970379,
             "id": "p0",
+            "name": "I",
             "moons": [],
             "planetary_class": {
               "code": "J",
@@ -1085,6 +1124,7 @@
         "belts": [
           {
             "id": "belt-main",
+            "type": "asteroid_belt",
             "inner_au": 0.6839649549075547,
             "outer_au": 0.8359571671092336
           }
@@ -1127,6 +1167,7 @@
             "radius_earth": 0.7088651382937721,
             "period_days": 101.7758320006327,
             "id": "p0",
+            "name": "I",
             "moons": [],
             "planetary_class": {
               "code": "H",
@@ -1145,6 +1186,7 @@
             "radius_earth": 0.9372854830982933,
             "period_days": 180.89858490095378,
             "id": "p1",
+            "name": "II",
             "moons": [],
             "planetary_class": {
               "code": "F",
@@ -1158,6 +1200,7 @@
         "belts": [
           {
             "id": "belt-outer",
+            "type": "kuiper_belt",
             "inner_au": 6.6990539728312655,
             "outer_au": 10.885962705850806
           }
@@ -1214,6 +1257,7 @@
             "radius_earth": 1.5358643420099898,
             "period_days": 0.19341728026776608,
             "id": "p0",
+            "name": "I",
             "moons": [],
             "planetary_class": {
               "code": "J",
@@ -1232,13 +1276,15 @@
             "radius_earth": 0.9383148104194333,
             "period_days": 4.791601988599489,
             "id": "p1",
+            "name": "II",
             "moons": [
               {
-                "id": "m0",
                 "mass_earth": 0.00027909024060682945,
                 "radius_earth": 0.10973648764009594,
                 "orbit_radius_au": 7.090603902723373e-06,
                 "period_days": 0.004477291782459789,
+                "id": "m0",
+                "name": "II-A",
                 "planetary_class": {
                   "code": "D",
                   "title": "Dwarf Planet (Spherical) or Planetoid (Non-spherical)",
@@ -1265,6 +1311,7 @@
             "radius_earth": 0.5528184150110085,
             "period_days": 9.702867469354377,
             "id": "p2",
+            "name": "III",
             "moons": [],
             "planetary_class": {
               "code": "M",
@@ -1283,6 +1330,7 @@
             "radius_earth": 2.0395437084593464,
             "period_days": 16.41149629390527,
             "id": "p3",
+            "name": "IV",
             "moons": [],
             "planetary_class": {
               "code": "J",
@@ -1296,11 +1344,13 @@
         "belts": [
           {
             "id": "belt-main",
+            "type": "asteroid_belt",
             "inner_au": 0.06981974994277428,
             "outer_au": 0.08533524993005745
           },
           {
             "id": "belt-outer",
+            "type": "kuiper_belt",
             "inner_au": 0.9998877769582489,
             "outer_au": 1.6248176375571544
           }
@@ -1343,6 +1393,7 @@
             "radius_earth": 0.9572543561746759,
             "period_days": 0.5422473209561106,
             "id": "p0",
+            "name": "I",
             "moons": [],
             "planetary_class": {
               "code": "N",
@@ -1361,6 +1412,7 @@
             "radius_earth": 0.977650316096234,
             "period_days": 1.033829431382327,
             "id": "p1",
+            "name": "II",
             "moons": [],
             "planetary_class": {
               "code": "N",
@@ -1404,6 +1456,7 @@
         "belts": [
           {
             "id": "belt-main",
+            "type": "asteroid_belt",
             "inner_au": 0.2057754378324531,
             "outer_au": 0.2515033129063316
           }
@@ -1454,6 +1507,7 @@
         "belts": [
           {
             "id": "belt-main",
+            "type": "asteroid_belt",
             "inner_au": 2.1797304851660515,
             "outer_au": 2.6641150374251743
           }
@@ -1496,6 +1550,7 @@
             "radius_earth": 1.964216445831613,
             "period_days": 10.766485146367879,
             "id": "p0",
+            "name": "I",
             "moons": [],
             "planetary_class": {
               "code": "J",
@@ -1509,6 +1564,7 @@
         "belts": [
           {
             "id": "belt-main",
+            "type": "asteroid_belt",
             "inner_au": 0.2623163042143511,
             "outer_au": 0.3206088162619847
           }
@@ -1565,6 +1621,7 @@
             "radius_earth": 0.6696891034790395,
             "period_days": 46.250175382226374,
             "id": "p0",
+            "name": "I",
             "moons": [],
             "planetary_class": {
               "code": "L",
@@ -1583,32 +1640,35 @@
             "radius_earth": 4.359210456666749,
             "period_days": 6201.331224249142,
             "id": "p1",
+            "name": "II",
             "moons": [
               {
-                "id": "m0",
-                "mass_earth": 0.010536315232884617,
-                "radius_earth": 0.29250006304976484,
-                "orbit_radius_au": 0.005560516639806487,
-                "period_days": 16.860045157891122,
-                "planetary_class": {
-                  "code": "P",
-                  "title": "Aquarian",
-                  "description": "Terrestrial worlds similar to Class O planets with an abundance of surface water, however almost all of it is locked in frozen ice. Liquid water may be present under the ice but at extreme depths.",
-                  "lifeforms": "simple plant and animal life",
-                  "placement_note": null
-                }
-              },
-              {
-                "id": "m1",
                 "mass_earth": 0.0006537179881721939,
                 "radius_earth": 0.13808783403627056,
                 "orbit_radius_au": 0.005298779831912315,
                 "period_days": 15.68374701711151,
+                "id": "m0",
+                "name": "II-A",
                 "planetary_class": {
                   "code": "D",
                   "title": "Dwarf Planet (Spherical) or Planetoid (Non-spherical)",
                   "description": "Smaller planetoids and dwarf planets that are geologically inactive. Class D planetary bodies are most often found as moons and/or asteroids.",
                   "lifeforms": "Extremophiles only",
+                  "placement_note": null
+                }
+              },
+              {
+                "mass_earth": 0.010536315232884617,
+                "radius_earth": 0.29250006304976484,
+                "orbit_radius_au": 0.005560516639806487,
+                "period_days": 16.860045157891122,
+                "id": "m1",
+                "name": "II-B",
+                "planetary_class": {
+                  "code": "P",
+                  "title": "Aquarian",
+                  "description": "Terrestrial worlds similar to Class O planets with an abundance of surface water, however almost all of it is locked in frozen ice. Liquid water may be present under the ice but at extreme depths.",
+                  "lifeforms": "simple plant and animal life",
                   "placement_note": null
                 }
               }
@@ -1625,6 +1685,7 @@
         "belts": [
           {
             "id": "belt-main",
+            "type": "asteroid_belt",
             "inner_au": 0.23250017372393655,
             "outer_au": 0.28416687899592247
           }

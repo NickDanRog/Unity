@@ -54,3 +54,21 @@ const PLANET_TYPE_COLORS: Record<string, number> = {
 export function colorForPlanetType(type: string): number {
   return PLANET_TYPE_COLORS[type] ?? 0xffffff;
 }
+
+export type ZoneKind = "habitable" | "asteroid_belt" | "kuiper_belt";
+
+export interface ZoneColorInfo {
+  outline: number;
+  fill: number;
+}
+
+// User-specified colors for the three system-view zone/belt rings.
+const ZONE_COLORS: Record<ZoneKind, ZoneColorInfo> = {
+  habitable: { outline: 0x41ff05, fill: 0x144f00 },
+  asteroid_belt: { outline: 0x995300, fill: 0x613100 },
+  kuiper_belt: { outline: 0x003d8a, fill: 0x011d40 },
+};
+
+export function colorForZoneKind(kind: ZoneKind): ZoneColorInfo {
+  return ZONE_COLORS[kind];
+}

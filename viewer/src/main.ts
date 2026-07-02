@@ -3,7 +3,19 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import type { SectorData, StarSystem } from "./types";
 import { buildSectorView } from "./sectorView";
-import { buildSystemView } from "./systemView";
+import { buildSystemView, type ZoneInfo } from "./systemView";
+
+const ZONE_LABELS: Record<ZoneInfo["kind"], string> = {
+  habitable: "Habitable Zone",
+  asteroid_belt: "Asteroid Belt",
+  kuiper_belt: "Kuiper Belt",
+};
+
+const ZONE_DESCRIPTIONS: Record<ZoneInfo["kind"], string> = {
+  habitable: "The range of orbital distances from the star where a rocky planet could sustain liquid surface water, given the star's luminosity.",
+  asteroid_belt: "A band of rocky debris and planetesimals left over from planet formation, typically found near the system's frost line.",
+  kuiper_belt: "A distant ring of icy bodies and debris in the outer system, analogous to our own solar system's Kuiper Belt.",
+};
 
 const SECTOR_JSON_URL = "/data/sector_042.json";
 
@@ -18,6 +30,7 @@ app.innerHTML = `
     <div id="info-panel"></div>
   </div>
   <div id="star-tooltip"></div>
+  <div id="class-modal"></div>
 `;
 
 const canvasContainer = document.querySelector<HTMLDivElement>("#canvas-container")!;
@@ -25,6 +38,7 @@ const sectorTitleEl = document.querySelector<HTMLSpanElement>("#sector-title")!;
 const backButton = document.querySelector<HTMLButtonElement>("#back-button")!;
 const infoPanel = document.querySelector<HTMLDivElement>("#info-panel")!;
 const tooltip = document.querySelector<HTMLDivElement>("#star-tooltip")!;
+const classModal = document.querySelector<HTMLDivElement>("#class-modal")!;
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x05050a);
@@ -74,19 +88,28 @@ renderer.domElement.addEventListener("click", (event) => {
 });
 
 renderer.domElement.addEventListener("pointermove", (event) => {
-  if (currentView !== "sector") {
-    hideTooltip();
-    return;
-  }
   pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
   pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
   raycaster.setFromCamera(pointer, camera);
   const hits = raycaster.intersectObjects(pickableMeshes, true);
-  const hit = hits.find((h) => h.object.userData.star);
-  if (hit) {
-    showTooltip(hit.object.userData.star as StarSystem, event.clientX, event.clientY);
-  } else {
-    hideTooltip();
+
+  if (currentView === "sector") {
+    const hit = hits.find((h) => h.object.userData.star);
+    if (hit) {
+      showTooltip(hit.object.userData.star as StarSystem, event.clientX, event.clientY);
+    } else {
+      hideTooltip();
+    }
+    return;
+  }
+
+  if (currentView === "system") {
+    const hit = hits.find((h) => h.object.userData.zone);
+    if (hit) {
+      showZoneTooltip(hit.object.userData.zone as ZoneInfo, event.clientX, event.clientY);
+    } else {
+      hideTooltip();
+    }
   }
 });
 
@@ -100,6 +123,7 @@ function clearScene() {
   }
   pickableMeshes = [];
   hideTooltip();
+  hideClassModal();
 }
 
 function showTooltip(star: StarSystem, clientX: number, clientY: number) {
@@ -119,6 +143,51 @@ function showTooltip(star: StarSystem, clientX: number, clientY: number) {
 function hideTooltip() {
   tooltip.style.display = "none";
   renderer.domElement.style.cursor = "default";
+}
+
+function showZoneTooltip(zone: ZoneInfo, clientX: number, clientY: number) {
+  const width = zone.outer_au - zone.inner_au;
+  tooltip.innerHTML = `
+    <strong>${ZONE_LABELS[zone.kind]}</strong><br/>
+    ${ZONE_DESCRIPTIONS[zone.kind]}<br/>
+    Start: ${zone.inner_au.toFixed(3)} AU &middot; End: ${zone.outer_au.toFixed(3)} AU<br/>
+    Radius: ${width.toFixed(3)} AU
+  `;
+  tooltip.style.left = `${clientX + 16}px`;
+  tooltip.style.top = `${clientY + 16}px`;
+  tooltip.style.display = "block";
+  renderer.domElement.style.cursor = "help";
+}
+
+function showClassModal(pc: { description: string; lifeforms: string }, anchorEl: HTMLElement) {
+  classModal.innerHTML = `
+    <div class="class-modal-section">
+      <strong>Details on planetary class</strong>
+      <p>${pc.description}</p>
+    </div>
+    <div class="class-modal-section">
+      <strong>Potential lifeforms</strong>
+      <p>${pc.lifeforms}</p>
+    </div>
+  `;
+  const anchorRect = anchorEl.getBoundingClientRect();
+  const panelRect = infoPanel.getBoundingClientRect();
+  classModal.style.display = "block";
+  const modalWidth = classModal.offsetWidth;
+  const rightEdge = panelRect.left - 12;
+  classModal.style.left = `${Math.max(8, rightEdge - modalWidth)}px`;
+  classModal.style.top = `${anchorRect.top}px`;
+}
+
+function hideClassModal() {
+  classModal.style.display = "none";
+}
+
+function attachClassHover(pc: { description: string; lifeforms: string }) {
+  const row = document.querySelector<HTMLElement>("#planet-class-row");
+  if (!row) return;
+  row.addEventListener("mouseenter", () => showClassModal(pc, row));
+  row.addEventListener("mouseleave", hideClassModal);
 }
 
 function showSectorView() {
@@ -181,7 +250,7 @@ function showStarInfo(star: StarSystem) {
 function showPlanetInfo(planet: any, star: StarSystem) {
   const pc = planet.planetary_class;
   infoPanel.innerHTML = `
-    <h3>${star.name ?? star.id} ${planet.id}</h3>
+    <h3>${star.name ?? star.id} ${planet.name}</h3>
     <table>
       <tr><td>Type</td><td>${planet.type.replace("_", " ")}</td></tr>
       <tr><td>Semi-major axis</td><td>${planet.a_au.toFixed(3)} AU</td></tr>
@@ -190,32 +259,30 @@ function showPlanetInfo(planet: any, star: StarSystem) {
       <tr><td>Orbital period</td><td>${planet.period_days.toFixed(1)} days</td></tr>
       <tr><td>Mass</td><td>${planet.mass_earth.toFixed(3)} M&#8853;</td></tr>
       <tr><td>Radius</td><td>${planet.radius_earth.toFixed(3)} R&#8853;</td></tr>
-      <tr><td>Class</td><td>${pc.code} &mdash; ${pc.title}${pc.placement_note ? ` (${pc.placement_note})` : ""}</td></tr>
-      <tr><td>Description</td><td>${pc.description}</td></tr>
-      <tr><td>Lifeforms</td><td>${pc.lifeforms}</td></tr>
+      <tr id="planet-class-row" class="hoverable"><td>Class</td><td>${pc.code} &mdash; ${pc.title}${pc.placement_note ? ` (${pc.placement_note})` : ""}</td></tr>
       <tr><td>Moons</td><td>${planet.moons.length}</td></tr>
     </table>
     <button id="back-to-star" class="link-button">&larr; back to ${star.name ?? star.id}</button>
   `;
   document.querySelector("#back-to-star")?.addEventListener("click", () => showStarInfo(star));
+  attachClassHover(pc);
 }
 
 function showMoonInfo(moon: any, planet: any, star: StarSystem) {
   const pc = moon.planetary_class;
   infoPanel.innerHTML = `
-    <h3>${star.name ?? star.id} ${planet.id} ${moon.id}</h3>
+    <h3>${star.name ?? star.id} ${moon.name}</h3>
     <table>
       <tr><td>Orbit radius</td><td>${moon.orbit_radius_au.toFixed(5)} AU</td></tr>
       <tr><td>Orbital period</td><td>${moon.period_days.toFixed(2)} days</td></tr>
       <tr><td>Mass</td><td>${moon.mass_earth.toFixed(5)} M&#8853;</td></tr>
       <tr><td>Radius</td><td>${moon.radius_earth.toFixed(3)} R&#8853;</td></tr>
-      <tr><td>Class</td><td>${pc.code} &mdash; ${pc.title}${pc.placement_note ? ` (${pc.placement_note})` : ""}</td></tr>
-      <tr><td>Description</td><td>${pc.description}</td></tr>
-      <tr><td>Lifeforms</td><td>${pc.lifeforms}</td></tr>
+      <tr id="planet-class-row" class="hoverable"><td>Class</td><td>${pc.code} &mdash; ${pc.title}${pc.placement_note ? ` (${pc.placement_note})` : ""}</td></tr>
     </table>
-    <button id="back-to-planet" class="link-button">&larr; back to ${planet.id}</button>
+    <button id="back-to-planet" class="link-button">&larr; back to ${star.name ?? star.id} ${planet.name}</button>
   `;
   document.querySelector("#back-to-planet")?.addEventListener("click", () => showPlanetInfo(planet, star));
+  attachClassHover(pc);
 }
 
 function animate() {

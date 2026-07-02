@@ -1,12 +1,51 @@
 import * as THREE from "three";
 import type { StarSystem, Planet } from "./types";
-import { colorForPlanetType } from "./colors";
+import { colorForPlanetType, colorForZoneKind, type ZoneKind } from "./colors";
 import { planetVisualRadiusAu, starVisualRadiusAu } from "./sizes";
 import { createStarObject } from "./starMesh";
 
 export interface SystemViewHandle {
   group: THREE.Group;
   pickableMeshes: THREE.Object3D[];
+}
+
+export interface ZoneInfo {
+  kind: ZoneKind;
+  inner_au: number;
+  outer_au: number;
+}
+
+function circlePoints(radiusAu: number, segments = 128): THREE.Vector3[] {
+  const points: THREE.Vector3[] = [];
+  for (let i = 0; i < segments; i++) {
+    const theta = (i / segments) * Math.PI * 2;
+    points.push(new THREE.Vector3(Math.cos(theta) * radiusAu, 0, Math.sin(theta) * radiusAu));
+  }
+  return points;
+}
+
+function createZoneRing(innerAu: number, outerAu: number, kind: ZoneKind): { object: THREE.Group; pickable: THREE.Mesh } {
+  const { outline, fill } = colorForZoneKind(kind);
+  const group = new THREE.Group();
+
+  const fillMesh = new THREE.Mesh(
+    new THREE.RingGeometry(innerAu, outerAu, 128),
+    new THREE.MeshBasicMaterial({ color: fill, transparent: true, opacity: 0.55, side: THREE.DoubleSide })
+  );
+  fillMesh.rotation.x = Math.PI / 2;
+  const zoneInfo: ZoneInfo = { kind, inner_au: innerAu, outer_au: outerAu };
+  fillMesh.userData.zone = zoneInfo;
+  group.add(fillMesh);
+
+  for (const radius of [innerAu, outerAu]) {
+    const outlineLine = new THREE.LineLoop(
+      new THREE.BufferGeometry().setFromPoints(circlePoints(radius)),
+      new THREE.LineBasicMaterial({ color: outline, transparent: true, opacity: 0.9 })
+    );
+    group.add(outlineLine);
+  }
+
+  return { object: group, pickable: fillMesh };
 }
 
 function orbitPoints(a: number, e: number, incDeg: number, segments = 128): THREE.Vector3[] {
@@ -44,27 +83,19 @@ export function buildSystemView(star: StarSystem): SystemViewHandle {
   group.add(starObject);
   pickableMeshes.push(starObject);
 
-  // Habitable zone band (a thin ring on the reference plane)
+  // Habitable zone band
   const hz = system.habitable_zone_au;
   if (hz.outer > hz.inner) {
-    const hzGeom = new THREE.RingGeometry(hz.inner, hz.outer, 64);
-    const hzMesh = new THREE.Mesh(
-      hzGeom,
-      new THREE.MeshBasicMaterial({ color: 0x2ecc71, transparent: true, opacity: 0.08, side: THREE.DoubleSide })
-    );
-    hzMesh.rotation.x = Math.PI / 2;
-    group.add(hzMesh);
+    const { object, pickable } = createZoneRing(hz.inner, hz.outer, "habitable");
+    group.add(object);
+    pickableMeshes.push(pickable);
   }
 
-  // Asteroid/debris belts
+  // Asteroid belts / Kuiper belts
   for (const belt of system.belts) {
-    const beltGeom = new THREE.RingGeometry(belt.inner_au, belt.outer_au, 64);
-    const beltMesh = new THREE.Mesh(
-      beltGeom,
-      new THREE.MeshBasicMaterial({ color: 0x888877, transparent: true, opacity: 0.15, side: THREE.DoubleSide })
-    );
-    beltMesh.rotation.x = Math.PI / 2;
-    group.add(beltMesh);
+    const { object, pickable } = createZoneRing(belt.inner_au, belt.outer_au, belt.type);
+    group.add(object);
+    pickableMeshes.push(pickable);
   }
 
   // Planets + orbits
